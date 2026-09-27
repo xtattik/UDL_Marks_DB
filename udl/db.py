@@ -1,7 +1,8 @@
 """Database access: connections, schema setup and shared query helpers."""
+import os
 import sqlite3
 
-from flask import current_app
+from flask import current_app, g
 
 
 BUSY_TIMEOUT_MS = 10_000  # how long a save waits for another teacher's save to finish
@@ -25,7 +26,26 @@ def connect(db_path, busy_timeout_ms=None):
 
 
 def get_db_connection():
-    return connect(current_app.config['DATABASE'], current_app.config.get('DB_BUSY_TIMEOUT_MS'))
+    """A connection for the current request. It is always released when the request ends."""
+    path = current_app.config['DATABASE']
+    if not os.path.exists(path):
+        # sqlite3 would silently create a new, empty database here (e.g. the file was moved
+        # or the shared drive dropped out mid-session). Fail instead; the app shows "not saved".
+        raise sqlite3.OperationalError(f'database file not found: {path}')
+    conn = connect(path, current_app.config.get('DB_BUSY_TIMEOUT_MS'))
+    g.setdefault('db_connections', []).append(conn)
+    return conn
+
+
+def release_request_connections(exc=None):
+    """Teardown hook: roll back and close anything a request left open, e.g. after a crash
+    between its first write and commit, so a failed save can never keep the shared database locked."""
+    for conn in g.pop('db_connections', []):
+        try:
+            conn.rollback()
+            conn.close()
+        except sqlite3.ProgrammingError:
+            pass  # the route already closed it
 
 
 # ── Migrations ───────────────────────────────────────────────────────────────

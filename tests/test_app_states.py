@@ -40,3 +40,17 @@ def test_create_if_missing_skips_the_question(tmp_path):
 
 def test_create_endpoint_does_nothing_when_database_exists(client):
     assert client.post('/setup/create-database').status_code == 404
+
+
+def test_startup_upgrade_failure_shows_friendly_page(tmp_path, monkeypatch):
+    import sqlite3
+    import udl.db
+
+    def locked(*args, **kwargs):
+        raise sqlite3.OperationalError('database is locked')
+    monkeypatch.setattr(udl.db, 'migrate', locked)
+    db_file = tmp_path / 'udl.sqlite'
+    db_file.write_bytes(b'')
+    resp = create_app(str(db_file)).test_client().get('/')
+    assert resp.status_code == 503
+    assert 'could not be opened' in resp.get_data(as_text=True)

@@ -91,3 +91,34 @@ def test_unexpected_error_shows_generic_page(app, client, monkeypatch):
     text = resp.get_data(as_text=True)
     assert 'Something went wrong' in text
     assert 'kaboom' not in text
+
+
+def test_request_that_crashes_mid_write_releases_the_lock(app, client, db_path):
+    import udl.db
+    kept = []
+
+    def crashing_view():
+        conn = udl.db.get_db_connection()
+        kept.append(conn)  # like the debugger keeping the failed frame (and conn) alive
+        conn.execute("INSERT INTO subjects (subject_name) VALUES ('Half-saved')")
+        raise RuntimeError('crash between first write and commit')
+
+    app.add_url_rule('/test-crash', 'test_crash', crashing_view, methods=['POST'])
+    app.config['PROPAGATE_EXCEPTIONS'] = False
+    assert client.post('/test-crash').status_code == 500
+
+    other = connect(db_path, busy_timeout_ms=100)  # the next teacher must not be blocked
+    try:
+        other.execute("INSERT INTO subjects (subject_name) VALUES ('Next teacher')")
+        other.commit()
+    finally:
+        other.close()
+    assert q(db_path, "SELECT COUNT(*) FROM subjects WHERE subject_name = 'Half-saved'") == [(0,)]
+
+
+def test_database_deleted_while_running_is_not_recreated_empty(app, client, db_path):
+    import os
+    os.remove(db_path)
+    resp = client.post('/settings/subjects', data={'subject_name': 'Drama'})
+    assert resp.status_code == 503
+    assert not os.path.exists(db_path)

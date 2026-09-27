@@ -32,14 +32,26 @@ def create_app(db_path=None, create_if_missing=False):
     elif not os.path.exists(path) and not create_if_missing:
         app.config['DB_STATE'] = 'missing'
     else:
-        db.migrate(path)
-        app.config['DB_STATE'] = 'ready'
+        try:
+            db.migrate(path)
+            app.config['DB_STATE'] = 'ready'
+        except sqlite3.Error as err:
+            problem = ('The database could not be opened or upgraded, so nothing has been changed. '
+                       'If another teacher is starting UDL Marks DB at the same moment, close this '
+                       'window and try again in a minute; otherwise check that this computer can '
+                       f'open the shared drive. (Details: {err})')
+            print('\n*** UDL Marks DB could not open the database ***\n' + problem + '\n')
+            app.config['DB_STATE'], app.config['DB_PROBLEM'] = 'unavailable', problem
+
+    app.teardown_appcontext(db.release_request_connections)
 
     @app.before_request
     def gate_on_database_state():
         state = app.config['DB_STATE']
-        if state == 'unsafe':
-            return render_template('error.html', title='Database location is not safe',
+        if state in ('unsafe', 'unavailable'):
+            title = ('Database location is not safe' if state == 'unsafe'
+                     else 'Database could not be opened')
+            return render_template('error.html', title=title,
                                    message=app.config['DB_PROBLEM']), 503
         if state == 'missing':
             if request.method == 'POST' and request.path == '/setup/create-database':
