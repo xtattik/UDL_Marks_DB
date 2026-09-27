@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Marks - UDL Marks Database</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #f0f2f5; color: #333; }
+
+        .navbar {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white; padding: 0 30px;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 60px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .navbar h1 { font-size: 20px; font-weight: 600; }
+        .navbar nav a {
+            color: rgba(255,255,255,0.8); text-decoration: none;
+            margin-left: 24px; font-size: 14px; font-weight: 500; transition: color 0.2s;
+        }
+        .navbar nav a:hover, .navbar nav a.active { color: white; }
+
+        .main-content { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+
+        .page-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+        .page-header h2 { font-size: 22px; color: #2c3e50; }
+        .back-link { color: #3498db; text-decoration: none; font-size: 14px; font-weight: 500; }
+        .back-link:hover { text-decoration: underline; }
+
+        .form-card {
+            background: white; border-radius: 10px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            padding: 28px; margin-bottom: 20px;
+        }
+        .form-card h3 { font-size: 15px; color: #2c3e50; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group.full { grid-column: 1 / -1; }
+        label { font-size: 13px; font-weight: 600; color: #555; margin-bottom: 6px; }
+        input[type="text"], input[type="date"], textarea, select {
+            padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px;
+            font-size: 14px; transition: border-color 0.2s;
+        }
+        input[type="text"]:focus, input[type="date"]:focus, textarea:focus, select:focus {
+            outline: none; border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52,152,219,0.1);
+        }
+        textarea { resize: vertical; min-height: 60px; }
+
+        /* Outcome selector */
+        .outcome-selector { position: relative; }
+        .outcome-search-input {
+            padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px;
+            font-size: 14px; width: 100%;
+        }
+        .outcome-search-input:focus {
+            outline: none; border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52,152,219,0.1);
+        }
+        .outcome-dropdown {
+            display: none; position: absolute; top: 100%; left: 0; right: 0;
+            background: white; border: 1px solid #ddd; border-radius: 6px;
+            max-height: 250px; overflow-y: auto; z-index: 100;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-top: 4px;
+        }
+        .outcome-dropdown.show { display: block; }
+        .outcome-option {
+            padding: 10px 12px; cursor: pointer;
+            border-bottom: 1px solid #f5f5f5; transition: background 0.1s;
+        }
+        .outcome-option:hover { background: #f0f7ff; }
+        .outcome-option:last-child { border-bottom: none; }
+        .outcome-option .opt-code { font-weight: 700; color: #2c3e50; font-size: 13px; }
+        .outcome-option .opt-desc { font-size: 12px; color: #888; margin-top: 2px; }
+        .outcome-option .opt-meta { font-size: 11px; color: #aaa; margin-top: 2px; }
+        .outcome-option.no-results { cursor: default; color: #999; }
+
+        /* Chips */
+        .selected-outcomes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; min-height: 36px; }
+        .outcome-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 12px; background: #e8f4fd; border: 1px solid #b8d9f0;
+            border-radius: 20px; font-size: 13px; color: #2c5282; font-weight: 500;
+        }
+        .outcome-chip .chip-code { font-weight: 700; }
+        .outcome-chip .remove-chip {
+            cursor: pointer; width: 18px; height: 18px; border-radius: 50%;
+            background: rgba(44,82,130,0.15); display: flex;
+            align-items: center; justify-content: center;
+            font-size: 12px; font-weight: 700; color: #2c5282; transition: background 0.15s;
+        }
+        .outcome-chip .remove-chip:hover { background: rgba(44,82,130,0.3); }
+
+        /* Scoring blocks */
+        .scoring-section { margin-top: 10px; }
+        .scoring-block {
+            background: #fafbfc; border: 1px solid #e8ecf0;
+            border-radius: 8px; padding: 20px; margin-bottom: 16px;
+        }
+        .scoring-block-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+        .scoring-block-header .outcome-info .code { font-size: 16px; font-weight: 700; color: #2c3e50; }
+        .scoring-block-header .outcome-info .desc { font-size: 13px; color: #666; margin-top: 4px; }
+        .score-row { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+        .score-row label { margin: 0; font-size: 13px; color: #555; white-space: nowrap; }
+        .score-row input[type="number"] {
+            width: 80px; padding: 10px; text-align: center;
+            border: 1px solid #ddd; border-radius: 6px;
+            font-size: 22px; font-weight: 700; color: #2c3e50;
+        }
+        .score-row input[type="number"]:focus {
+            outline: none; border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52,152,219,0.1);
+        }
+        .score-of { font-size: 15px; color: #999; }
+
+        /* Submit */
+        .submit-area { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
+        .btn {
+            padding: 12px 28px; border: none; border-radius: 6px;
+            font-size: 15px; font-weight: 600; cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-primary:hover { background: #2980b9; }
+        .btn-primary:disabled { background: #b0c4de; cursor: not-allowed; }
+        .form-hint { font-size: 13px; color: #999; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>UDL Marks Database</h1>
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/marks/new" class="active">New Entry</a>
+            <a href="/marks/bulk">Bulk Entry</a>
+            <a href="/marks/import">Import</a>
+            <a href="/history">History</a>
+            <a href="/analytics">Analytics</a>
+            <a href="/settings">Settings</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <a href="/" class="back-link">&larr; Back to Dashboard</a>
+            <h2>Log Marks</h2>
+        </div>
+
+        <form method="POST" action="/marks/new" id="marksForm">
+            <div class="form-card">
+                <h3>&#128100; Assessment Context</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="year_group_filter">Year Group</label>
+                        <select id="year_group_filter">
+                            <option value="">-- All Year Groups --</option>
+                            
+                            <option value="Year 10">Year 10</option>
+                            
+                            <option value="Year 5">Year 5</option>
+                            
+                            <option value="Year 6">Year 6</option>
+                            
+                            <option value="Year 7">Year 7</option>
+                            
+                            <option value="Year 8">Year 8</option>
+                            
+                            <option value="Year 9">Year 9</option>
+                            
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="class_id">Class / Subject *</label>
+                        <select id="class_id" name="class_id" required>
+                            <option value="">-- Select Class --</option>
+                            
+                            <option value="5"
+                                    data-year="Year 7"
+                                    data-stage-id="2"
+                                    data-stage="Stage 4"
+                                    data-subject="English">English Year 7</option>
+                            
+                            <option value="1"
+                                    data-year="Year 7"
+                                    data-stage-id="2"
+                                    data-stage="Stage 4"
+                                    data-subject="Mathematics">Mathematics Year 7</option>
+                            
+                            <option value="3"
+                                    data-year="Year 7"
+                                    data-stage-id="2"
+                                    data-stage="Stage 4"
+                                    data-subject="Science">Science Year 7</option>
+                            
+                            <option value="6"
+                                    data-year="Year 9"
+                                    data-stage-id="3"
+                                    data-stage="Stage 5"
+                                    data-subject="English">English Year 9</option>
+                            
+                            <option value="2"
+                                    data-year="Year 9"
+                                    data-stage-id="3"
+                                    data-stage="Stage 5"
+                                    data-subject="Mathematics">Mathematics Year 9</option>
+                            
+                            <option value="4"
+                                    data-year="Year 9"
+                                    data-stage-id="3"
+                                    data-stage="Stage 5"
+                                    data-subject="Science">Science Year 9</option>
+                            
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label for="student_id">Student *</label>
+                        <select id="student_id" name="student_id" required disabled>
+                            <option value="">-- Select a class first --</option>
+                        </select>
+                        <span class="form-hint" id="studentHint" style="margin-top:5px">
+                            Students enrolled in the selected class will appear here.
+                        </span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label for="assessment_title">Assessment Title *</label>
+                        <input type="text" id="assessment_title" name="assessment_title" required
+                               placeholder="e.g. Midterm Exam 1, Lab Report 3">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="attempt_date">Date *</label>
+                        <input type="date" id="attempt_date" name="attempt_date" required value="<TODAY>">
+                    </div>
+                    <div class="form-group">
+                        <label for="assessment_description">Description (optional)</label>
+                        <input type="text" id="assessment_description" name="assessment_description"
+                               placeholder="Brief note about this assessment">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h3>&#127897; Select Outcomes</h3>
+                <div class="form-group full outcome-selector">
+                    <label>Search by code or description</label>
+                    <input type="text" class="outcome-search-input" id="outcomeSearch"
+                           placeholder="Type to search (e.g. 'O1', 'problem solving')..." autocomplete="off">
+                    <div class="outcome-dropdown" id="outcomeDropdown"></div>
+                    <input type="hidden" name="outcome_ids" id="outcomeIds">
+                    <div class="selected-outcomes" id="selectedOutcomes"></div>
+                    <p class="form-hint" style="margin-top: 8px;">Each selected outcome gets a score out of 16.</p>
+                </div>
+            </div>
+
+            <div class="scoring-section" id="scoringSection"></div>
+
+            <div class="form-card submit-area">
+                <span class="form-hint" id="formHint">Select at least one outcome to enable saving.</span>
+                <button type="submit" class="btn btn-primary" id="submitBtn" disabled>Save Assessment</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+    const availableOutcomes = [{"code": "SC4-GEV-01", "description": "Genetics \u0026 evolutionary change \u2014 describes and explains how species change over time", "focus_type": "Theoretical", "id": 6, "stage_id": 2, "subject_id": 2}, {"code": "SC4-WS-01", "description": "Observing \u2014 uses appropriate instruments and techniques to make and record observations", "focus_type": "Theoretical", "id": 1, "stage_id": 2, "subject_id": 2}, {"code": "SC4-WS-02", "description": "Predicting/Questioning \u2014 formulates questions or hypotheses based on observations", "focus_type": "Theoretical", "id": 2, "stage_id": 2, "subject_id": 2}, {"code": "SC4-WS-03", "description": "Planning \u2014 designs and conducts investigations to collect valid and reliable data", "focus_type": "Theoretical", "id": 3, "stage_id": 2, "subject_id": 2}, {"code": "SC4-WS-04", "description": "Processing and Analysing \u2014 processes data and proposes evidence-based explanations", "focus_type": "Applied", "id": 4, "stage_id": 2, "subject_id": 2}, {"code": "SC4-WS-05", "description": "Communicating \u2014 communicates scientific understanding using appropriate representations", "focus_type": "Applied", "id": 5, "stage_id": 2, "subject_id": 2}, {"code": "SC5-GEV-01", "description": "Genetics \u0026 evolutionary change \u2014 evaluates evidence for evolution using multiple sources", "focus_type": "Theoretical", "id": 12, "stage_id": 3, "subject_id": 2}, {"code": "SC5-WS-01", "description": "Observing \u2014 selects and uses instruments independently; records data with precision", "focus_type": "Theoretical", "id": 7, "stage_id": 3, "subject_id": 2}, {"code": "SC5-WS-02", "description": "Predicting/Questioning \u2014 formulates testable questions with clearly defined variables", "focus_type": "Theoretical", "id": 8, "stage_id": 3, "subject_id": 2}, {"code": "SC5-WS-03", "description": "Planning \u2014 designs controlled investigations justifying choices of equipment and method", "focus_type": "Theoretical", "id": 9, "stage_id": 3, "subject_id": 2}, {"code": "SC5-WS-04", "description": "Processing and Analysing \u2014 analyses data critically; identifies trends and anomalies", "focus_type": "Applied", "id": 10, "stage_id": 3, "subject_id": 2}, {"code": "SC5-WS-05", "description": "Communicating \u2014 selects and applies appropriate scientific representations for audience", "focus_type": "Applied", "id": 11, "stage_id": 3, "subject_id": 2}];
+    const MAX_SCORE = 16;
+    let selectedIds = new Set();
+    let activeStageId = null;
+
+    const yearFilter    = document.getElementById('year_group_filter');
+    const classSelect   = document.getElementById('class_id');
+    const studentSelect = document.getElementById('student_id');
+    const searchInput   = document.getElementById('outcomeSearch');
+    const dropdown      = document.getElementById('outcomeDropdown');
+    const selectedWrap  = document.getElementById('selectedOutcomes');
+    const scoringWrap   = document.getElementById('scoringSection');
+    const idsField      = document.getElementById('outcomeIds');
+    const submitBtn     = document.getElementById('submitBtn');
+    const formHint      = document.getElementById('formHint');
+
+    // Cache class options for year-group filtering
+    const allClassOptions = Array.from(classSelect.options).slice(1);
+
+    function rebuildClassSelect(yr) {
+        const current = classSelect.value;
+        classSelect.innerHTML = '<option value="">-- Select Class --</option>';
+        allClassOptions.forEach(opt => {
+            if (!yr || opt.dataset.year === yr) classSelect.appendChild(opt.cloneNode(true));
+        });
+        if (current && classSelect.querySelector(`option[value="${current}"]`)) classSelect.value = current;
+        else { classSelect.value = ''; resetStudentSelect(); }
+    }
+
+    function resetStudentSelect() {
+        studentSelect.innerHTML = '<option value="">-- Select a class first --</option>';
+        studentSelect.disabled = true;
+        activeStageId = null;
+        document.getElementById('studentHint').textContent =
+            'Students enrolled in the selected class will appear here.';
+    }
+
+    async function loadStudentsForClass(classId, stageId) {
+        studentSelect.innerHTML = '<option value="">Loading…</option>';
+        studentSelect.disabled = true;
+        activeStageId = stageId || null;
+
+        const resp = await fetch(`/api/students_by_class?class_id=${classId}`);
+        const students = await resp.json();
+
+        studentSelect.innerHTML = '<option value="">-- Select Student --</option>';
+        if (students.length === 0) {
+            const hint = document.getElementById('studentHint');
+            hint.innerHTML = 'No students enrolled in this class. ' +
+                '<a href="/settings/class/' + classId + '/roster" target="_blank" ' +
+                'style="color:#3498db">Set up the roster →</a>';
+        } else {
+            students.forEach(s => {
+                const opt = document.createElement('option');
+                opt.value = s.id;
+                opt.textContent = `${s.last_name}, ${s.first_name}`;
+                if (s.year_group) opt.textContent += ` (${s.year_group})`;
+                studentSelect.appendChild(opt);
+            });
+            studentSelect.disabled = false;
+            document.getElementById('studentHint').textContent =
+                `${students.length} student${students.length !== 1 ? 's' : ''} enrolled.`;
+        }
+    }
+
+    yearFilter.addEventListener('change', function () {
+        rebuildClassSelect(this.value);
+        if (!classSelect.value) activeStageId = null;
+    });
+
+    classSelect.addEventListener('change', function () {
+        const opt = this.options[this.selectedIndex];
+        if (!opt.value) { resetStudentSelect(); return; }
+        const stageId = opt.dataset.stageId ? parseInt(opt.dataset.stageId) : null;
+        // Sync year filter if not already set
+        if (!yearFilter.value && opt.dataset.year) {
+            yearFilter.value = opt.dataset.year;
+            rebuildClassSelect(opt.dataset.year);
+            classSelect.value = opt.value; // re-select after rebuild
+        }
+        loadStudentsForClass(opt.value, stageId);
+    });
+
+    function escHtml(str) {
+        const d = document.createElement('div');
+        d.textContent = str || '';
+        return d.innerHTML;
+    }
+
+    function highlight(text, query) {
+        if (!query) return text;
+        const re = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+        return text.replace(re, '<strong>$1</strong>');
+    }
+
+    function getFilteredOutcomes(q) {
+        return availableOutcomes.filter(o => {
+            if (selectedIds.has(o.id)) return false;
+            // If a stage is active, show only outcomes matching that stage (or with no stage set)
+            if (activeStageId && o.stage_id && o.stage_id !== activeStageId) return false;
+            if (!q) return true;
+            return o.code.toLowerCase().includes(q) ||
+                   o.description.toLowerCase().includes(q);
+        });
+    }
+
+    function renderDropdown(list, query) {
+        if (!list.length) {
+            dropdown.innerHTML = '<div class="outcome-option no-results">No outcomes found</div>';
+        } else {
+            dropdown.innerHTML = list.map(o => `
+                <div class="outcome-option" data-id="${o.id}" data-code="${escHtml(o.code)}"
+                     data-desc="${escHtml(o.description)}">
+                    <div class="opt-code">${highlight(escHtml(o.code), query)}</div>
+                    <div class="opt-desc">${highlight(escHtml(o.description), query)}</div>
+                </div>`).join('');
+            dropdown.querySelectorAll('.outcome-option').forEach(el =>
+                el.addEventListener('click', () => addOutcome(el))
+            );
+        }
+        dropdown.classList.add('show');
+    }
+
+    searchInput.addEventListener('input', function () {
+        const q = this.value.toLowerCase().trim();
+        renderDropdown(getFilteredOutcomes(q), q);
+    });
+
+    searchInput.addEventListener('focus', function () {
+        const q = this.value.toLowerCase().trim();
+        renderDropdown(getFilteredOutcomes(q), q);
+    });
+
+    document.addEventListener('click', e => {
+        if (!e.target.closest('.outcome-selector')) dropdown.classList.remove('show');
+    });
+
+    function addOutcome(el) {
+        const id = parseInt(el.dataset.id);
+        if (selectedIds.has(id)) return;
+        selectedIds.add(id);
+        refresh();
+        dropdown.classList.remove('show');
+        searchInput.value = '';
+        searchInput.focus();
+    }
+
+    function removeOutcome(id) {
+        selectedIds.delete(id);
+        refresh();
+    }
+
+    function refresh() {
+        const selected = availableOutcomes.filter(o => selectedIds.has(o.id));
+
+        selectedWrap.innerHTML = selected.map(o => `
+            <div class="outcome-chip" data-id="${o.id}">
+                <span class="chip-code">${escHtml(o.code)}</span>
+                <span>${escHtml(o.description.length > 45 ? o.description.substring(0,45) + '…' : o.description)}</span>
+                <span class="remove-chip" onclick="removeOutcome(${o.id})" title="Remove">&times;</span>
+            </div>`).join('');
+
+        scoringWrap.innerHTML = selected.map(o => {
+            return `
+            <div class="form-card scoring-block" data-outcome-id="${o.id}">
+                <div class="scoring-block-header">
+                    <div class="outcome-info">
+                        <div class="code">${escHtml(o.code)}</div>
+                        <div class="desc">${escHtml(o.description)}</div>
+                    </div>
+                </div>
+                <div class="score-row">
+                    <label for="score_${o.id}">Score</label>
+                    <input type="number" id="score_${o.id}" name="score_${o.id}"
+                           min="0" max="${MAX_SCORE}" value="0" data-outcome="${o.id}">
+                    <span class="score-of">/ ${MAX_SCORE}</span>
+                </div>
+            </div>`;
+        }).join('');
+
+        idsField.value = Array.from(selectedIds).join(',');
+        submitBtn.disabled = selectedIds.size === 0;
+        formHint.textContent = selectedIds.size > 0
+            ? `${selectedIds.size} outcome(s) selected — enter scores (0–${MAX_SCORE}) below.`
+            : 'Select at least one outcome to enable saving.';
+    }
+
+    document.getElementById('marksForm').addEventListener('submit', e => {
+        if (selectedIds.size === 0) {
+            e.preventDefault();
+            alert('Please select at least one outcome.');
+        }
+    });
+    </script>
+</body>
+</html>

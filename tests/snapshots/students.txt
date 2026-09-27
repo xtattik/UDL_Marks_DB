@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students — Settings</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f0f2f5; color: #333; }
+        .navbar {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white; padding: 0 30px;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 60px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .navbar h1 { font-size: 20px; font-weight: 600; }
+        .navbar nav a { color: rgba(255,255,255,0.8); text-decoration: none; margin-left: 24px; font-size: 14px; font-weight: 500; }
+        .navbar nav a:hover, .navbar nav a.active { color: white; }
+        .main-content { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+        .page-header-left { display: flex; align-items: center; gap: 12px; }
+        .page-header h2 { font-size: 22px; color: #2c3e50; }
+        .back-link { color: #3498db; text-decoration: none; font-size: 14px; font-weight: 500; }
+        .back-link:hover { text-decoration: underline; }
+
+        .toolbar {
+            background: white; border-radius: 10px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            padding: 16px 20px; margin-bottom: 16px;
+            display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+        }
+        .toolbar input[type="text"] {
+            padding: 9px 12px; border: 1px solid #ddd; border-radius: 6px;
+            font-size: 14px; flex: 1; min-width: 180px;
+        }
+        .toolbar input:focus { outline: none; border-color: #3498db; box-shadow: 0 0 0 3px rgba(52,152,219,0.1); }
+        .toolbar select {
+            padding: 9px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px;
+        }
+        .btn { padding: 9px 18px; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-primary:hover { background: #2980b9; }
+        .btn-sm { padding: 5px 12px; font-size: 12px; }
+        .btn-outline { background: none; border: 1px solid #ddd; color: #555; }
+        .btn-outline:hover { border-color: #3498db; color: #3498db; }
+
+        .card { background: white; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; }
+        th { padding: 11px 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #aaa; background: #fafbfc; text-align: left; border-bottom: 1px solid #eee; }
+        td { padding: 12px 20px; font-size: 14px; border-bottom: 1px solid #f5f5f5; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #f8f9ff; }
+        .stu-name { font-weight: 600; color: #2c3e50; }
+        .stu-id   { font-size: 12px; color: #bbb; }
+        .yr-badge {
+            display: inline-block; padding: 2px 8px; border-radius: 10px;
+            font-size: 11px; font-weight: 600; background: #e8f4fd; color: #3498db;
+        }
+        .empty { padding: 40px; text-align: center; color: #bbb; font-size: 14px; }
+        .count-label { font-size: 13px; color: #aaa; margin-left: auto; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>UDL Marks Database</h1>
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/marks/new">New Entry</a>
+            <a href="/marks/bulk">Bulk Entry</a>
+            <a href="/marks/import">Import</a>
+            <a href="/history">History</a>
+            <a href="/analytics">Analytics</a>
+            <a href="/settings" class="active">Settings</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <div class="page-header-left">
+                <a href="/settings" class="back-link">&larr; Settings</a>
+                <h2>Students</h2>
+            </div>
+            <a href="/settings/students/new" class="btn btn-primary">+ Add Student</a>
+        </div>
+
+        <form method="GET" action="/settings/students">
+            <div class="toolbar">
+                <input type="text" name="q" value="" placeholder="Search by name or student ID…" autofocus>
+                <select name="year">
+                    <option value="">All Year Groups</option>
+                    
+                    <option value="Year 10" >Year 10</option>
+                    
+                    <option value="Year 5" >Year 5</option>
+                    
+                    <option value="Year 6" >Year 6</option>
+                    
+                    <option value="Year 7" >Year 7</option>
+                    
+                    <option value="Year 8" >Year 8</option>
+                    
+                    <option value="Year 9" >Year 9</option>
+                    
+                </select>
+                <button type="submit" class="btn btn-primary">Search</button>
+                
+                <span class="count-label">20 students</span>
+            </div>
+        </form>
+
+        <div class="card">
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Student ID</th>
+                        <th>Year Group</th>
+                        <th>Enrolled</th>
+                        <th>Assessments</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td><span class="stu-name">Anderson, Olivia</span></td>
+                        <td><span class="stu-id">10015</span></td>
+                        <td><span class="yr-badge">Year 9</span></td>
+                        <td style="color:#aaa;font-size:13px">2022-01-15</td>
+                        <td style="color:#aaa;font-size:13px">0</td>
+                        <td style="text-align:right">
+                            <a href="/settings/student/10015/edit" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="/student/10015" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="stu-name">Brown, Dana</span></td>
+                        <td><span class="stu-id">10004</span></td>
+                        <td><span class="yr-badge">Year 7</span></td>
+                        <td style="color:#aaa;font-size:13px">2024-01-15</td>
+                        <td style="color:#aaa;font-size:13px">0</td>
+                        <td style="text-align:right">
+                            <a href="/settings/student/10004/edit" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="/student/10004" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="stu-name">Davis, Harper</span></td>
+                        <td><span class="stu-id">10008</span></td>
+                        <td><span class="yr-badge">Year 8</span></td>
+                        <td style="color:#aaa;font-size:13px">2023-01-15</td>
+                        <td style="color:#aaa;font-size:13px">0</td>
+                        <td style="text-align:right">
+                            <a href="/settings/student/10008/edit" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="/student/10008" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="stu-name">Garcia, Finley</span></td>
+                        <td><span class="stu-id">10006</span></td>
+                        <td><span class="yr-badge">Year 8</span></td>
+                        <td style="color:#aaa;font-size:13px">2023-01-15</td>
+                        <td style="color:#aaa;font-size:13px">0</td>
+                        <td style="text-align:right">
+                            <a href="/settings/student/10006/edit" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="/student/10006" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="stu-name">Gonzalez, Morgan</span></td>
+                        <td><span class="stu-id">10013</span></td>
+                        <td><span class="yr-badge">Year 9</span></td>
+                        <td style="color:#aaa;font-size:13px">2022-01-15</td>
+                        <td style="color:#aaa;font-size:13px">0</td>
+                        <td style="text-align:right">
+                            <a href="/settings/student/10013/edit" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="/student/10013" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="stu-name">Hernandez, Kai</span></td>
+                        <td><span class="stu-id">10011</span></td>
+                        <td><span class="yr-badge">Year 9</span></td>
+                        <td style="color:#aaa;font-size:13px">2022-01-15</td>
+                        <td style="color:#aaa;font-size:13px">2</td>
+                        <td style="text-align:right">
+                            <a href="/settings/student/10011/edit" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="/student/10011" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="stu-name">Jackson, Sam</span></td>
+                        <td><span class="stu-id">10019</span></td>
+                        <td><span class="yr-badge">Year 10</span></td>
+                        <td style="color:#aaa;font-size:13px">2021-01-15</td>
+                        <td style="color:#aaa;font-size:13px">0</td>
+                        <td style="text-align:right">
+                            <a href="/settings/student/10019/edit" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="/student/10019" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="stu-name">Johnson, Blake</span></td>
+                        <td><span class="stu-id">10002</span></td>
+                        <td><span class="yr-badge">Year 7</span></td>
+                        <td style="color:#aaa;font-size:13px">2024-01-15</td>
+                        <td style="color:#aaa;font-size:13px">1</td>
+                        <td style="text-align:right">
+                            <a href="/settings/student/10002/edit" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="/student/10002" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="stu-name">Jones, Ellis</span></td>
+                        <td><span class="stu-id">10005</span></td>
+                        <td><span class="yr-badge">Year 7</span></td>
+                        <td style="color:#aaa;font-size:13px">2024-01-15</td>
+                        <td style="color:#aaa;font-size:13px">0</td>
+                        <td style="text-align:right">
+                            <a href="/settings/student/10005/edit" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="/student/10005" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="stu-name">Lopez, Liam</span></td>
+                        <td><span class="stu-id">10012</span></td>
+                        <td><span class="yr-badge">Year 9</span></td>
+                        <td style="color:#aaa;font-size:13px">2022-01-15</td>
+                        <td style="color:#aaa;font-size:13px">0</td>
+                        <td style="text-align:right">
+                            <a href="/settings/student/10012/edit" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="/student/10012" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="stu-name">Martin, Taylor</span></td>
+                        <td><span class="stu-id">10020</span></td>
+                        <td><span class="yr-badge">Year 10</span></td>
+                        <td style="color:#aaa;font-size:13px">2021-01-15</td>
+                        <td style="color:#aaa;font-size:13px">0</td>
+                        <td style="text-align:right">
+                            <a href="/settings/student/10020/edit" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="/student/10020" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="stu-name">Martinez, Jordan</span></td>
+                        <td><span class="stu-id">10010</span></td>
+                        <td><span class="yr-badge">Year 8</span></td>
+                        <td style="color:#aaa;font-size:13px">2023-01-15</td>
+                        <td style="color:#aaa;font-size:13px">0</td>
+                        <td style="text-align:right">
+                            <a href="/settings/student/10010/edit" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="/student/10010" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="stu-name">Miller, Gray</span></td>
+                        <td><span class="stu-id">10007</span></td>
+                        <td><span class="yr-badge">Year 8</span></td>
+                        <td style="color:#aaa;font-size:13px">2023-01-15</td>
+                        <td style="color:#aaa;font-size:13px">0</td>
+                        <td style="text-align:right">
+                            <a href="/settings/student/10007/edit" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="/student/10007" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="stu-name">Moore, Riley</span></td>
+                        <td><span class="stu-id">10018</span></td>
+                        <td><span class="yr-badge">Year 10</span></td>
+                        <td style="color:#aaa;font-size:13px">2021-01-15</td>
+                        <td style="color:#aaa;font-size:13px">0</td>
+                        <td style="text-align:right">
+                            <a href="/settings/student/10018/edit" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="/student/10018" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="stu-name">Rodriguez, Indigo</span></td>
+                        <td><span class="stu-id">10009</span></td>
+                        <td><span class="yr-badge">Year 8</span></td>
+                        <td style="color:#aaa;font-size:13px">2023-01-15</td>
+                        <td style="color:#aaa;font-size:13px">0</td>
+                        <td style="text-align:right">
+                            <a href="/settings/student/10009/edit" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="/student/10009" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="stu-name">Smith, Alex</span></td>
+                        <td><span class="stu-id">10001</span></td>
+                        <td><span class="yr-badge">Year 7</span></td>
+                        <td style="color:#aaa;font-size:13px">2024-01-15</td>
+                        <td style="color:#aaa;font-size:13px">2</td>
+                        <td style="text-align:right">
+                            <a href="/settings/student/10001/edit" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="/student/10001" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="stu-name">Taylor, Quinn</span></td>
+                        <td><span class="stu-id">10017</span></td>
+                        <td><span class="yr-badge">Year 10</span></td>
+                        <td style="color:#aaa;font-size:13px">2021-01-15</td>
+                        <td style="color:#aaa;font-size:13px">0</td>
+                        <td style="text-align:right">
+                            <a href="/settings/student/10017/edit" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="/student/10017" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="stu-name">Thomas, Parker</span></td>
+                        <td><span class="stu-id">10016</span></td>
+                        <td><span class="yr-badge">Year 10</span></td>
+                        <td style="color:#aaa;font-size:13px">2021-01-15</td>
+                        <td style="color:#aaa;font-size:13px">0</td>
+                        <td style="text-align:right">
+                            <a href="/settings/student/10016/edit" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="/student/10016" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="stu-name">Williams, Casey</span></td>
+                        <td><span class="stu-id">10003</span></td>
+                        <td><span class="yr-badge">Year 7</span></td>
+                        <td style="color:#aaa;font-size:13px">2024-01-15</td>
+                        <td style="color:#aaa;font-size:13px">1</td>
+                        <td style="text-align:right">
+                            <a href="/settings/student/10003/edit" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="/student/10003" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="stu-name">Wilson, Noah</span></td>
+                        <td><span class="stu-id">10014</span></td>
+                        <td><span class="yr-badge">Year 9</span></td>
+                        <td style="color:#aaa;font-size:13px">2022-01-15</td>
+                        <td style="color:#aaa;font-size:13px">0</td>
+                        <td style="text-align:right">
+                            <a href="/settings/student/10014/edit" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="/student/10014" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                        </td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+            
+        </div>
+    </div>
+</body>
+</html>
