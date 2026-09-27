@@ -1,5 +1,5 @@
 """Demo data for development and tests. Load it with:  python -m udl.demo [db_path]"""
-from .db import connect, init_db
+from .db import connect, migrate
 
 
 def seed_demo(db_path):
@@ -101,6 +101,6 @@ if __name__ == '__main__':
     import sys
     from . import DEFAULT_DB_PATH
     path = sys.argv[1] if len(sys.argv) > 1 else str(DEFAULT_DB_PATH)
-    init_db(path)
+    migrate(path)
     seed_demo(path)
     print(f'Demo data loaded into {path}')

@@ -16,7 +16,7 @@ def create_app(db_path=None):
     app.config['DATABASE'] = str(db_path or os.environ.get('UDL_DB_PATH') or DEFAULT_DB_PATH)
     app.config['DB_BUSY_TIMEOUT_MS'] = db.BUSY_TIMEOUT_MS
 
-    db.init_db(app.config['DATABASE'])
+    db.migrate(app.config['DATABASE'])
 
     from .admin import bp as admin_bp
     from .analytics import bp as analytics_bp

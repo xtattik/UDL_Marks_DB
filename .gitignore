@@ -13,3 +13,5 @@ dist/
 .smallcode/
 .code-graph/
 .memory/
+
+!tests/fixtures/*.sqlite
