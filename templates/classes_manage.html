@@ -69,19 +69,19 @@
     <div class="navbar">
         <h1>UDL Marks Database</h1>
         <nav>
-            <a href="{{ url_for('index') }}">Dashboard</a>
-            <a href="{{ url_for('marks_entry') }}">New Entry</a>
-            <a href="{{ url_for('bulk_entry') }}">Bulk Entry</a>
-            <a href="{{ url_for('import_marks') }}">Import</a>
-            <a href="{{ url_for('recent_entries') }}">History</a>
-            <a href="{{ url_for('analytics') }}">Analytics</a>
-            <a href="{{ url_for('settings') }}" class="active">Settings</a>
+            <a href="{{ url_for('analytics.index') }}">Dashboard</a>
+            <a href="{{ url_for('entry.marks_entry') }}">New Entry</a>
+            <a href="{{ url_for('entry.bulk_entry') }}">Bulk Entry</a>
+            <a href="{{ url_for('entry.import_marks') }}">Import</a>
+            <a href="{{ url_for('analytics.recent_entries') }}">History</a>
+            <a href="{{ url_for('analytics.analytics') }}">Analytics</a>
+            <a href="{{ url_for('admin.settings') }}" class="active">Settings</a>
         </nav>
     </div>
 
     <div class="main-content">
         <div class="page-header">
-            <a href="{{ url_for('settings') }}" class="back-link">&larr; Settings</a>
+            <a href="{{ url_for('admin.settings') }}" class="back-link">&larr; Settings</a>
             <h2>Manage Classes</h2>
         </div>
 
@@ -104,7 +104,7 @@
                             <td class="class-name">{{ cls.subject_name }} {{ cls.year_group }}</td>
                             <td><span class="badge badge-stage">{{ cls.stage_name }}</span></td>
                             <td>
-                                <form method="POST" action="{{ url_for('manage_classes') }}" class="code-form">
+                                <form method="POST" action="{{ url_for('admin.manage_classes') }}" class="code-form">
                                     <input type="hidden" name="action" value="update_code">
                                     <input type="hidden" name="class_id" value="{{ cls.class_id }}">
                                     <input type="text" name="class_code" class="code-input"
@@ -114,7 +114,7 @@
                                 </form>
                             </td>
                             <td>
-                                <a href="{{ url_for('class_roster', class_id=cls.class_id) }}"
+                                <a href="{{ url_for('admin.class_roster', class_id=cls.class_id) }}"
                                    class="btn-xs" style="padding:4px 10px;border:1px solid #ddd;border-radius:5px;text-decoration:none;font-size:12px;color:#555;font-weight:600;">
                                     Roster &rarr;
                                 </a>
@@ -134,7 +134,7 @@
                 {% if error %}
                 <div class="alert-error">{{ error }}</div>
                 {% endif %}
-                <form method="POST" action="{{ url_for('manage_classes') }}">
+                <form method="POST" action="{{ url_for('admin.manage_classes') }}">
                     <input type="hidden" name="action" value="add">
                     <div class="form-group">
                         <label for="subject_id">Subject *</label>

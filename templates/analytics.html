@@ -110,19 +110,19 @@
     <div class="navbar">
         <h1>UDL Marks Database</h1>
         <nav>
-            <a href="{{ url_for('index') }}">Dashboard</a>
-            <a href="{{ url_for('marks_entry') }}">New Entry</a>
-            <a href="{{ url_for('bulk_entry') }}">Bulk Entry</a>
-            <a href="{{ url_for('import_marks') }}">Import</a>
-            <a href="{{ url_for('recent_entries') }}">History</a>
-            <a href="{{ url_for('analytics') }}" class="active">Analytics</a>
-            <a href="{{ url_for('settings') }}">Settings</a>
+            <a href="{{ url_for('analytics.index') }}">Dashboard</a>
+            <a href="{{ url_for('entry.marks_entry') }}">New Entry</a>
+            <a href="{{ url_for('entry.bulk_entry') }}">Bulk Entry</a>
+            <a href="{{ url_for('entry.import_marks') }}">Import</a>
+            <a href="{{ url_for('analytics.recent_entries') }}">History</a>
+            <a href="{{ url_for('analytics.analytics') }}" class="active">Analytics</a>
+            <a href="{{ url_for('admin.settings') }}">Settings</a>
         </nav>
     </div>
 
     <div class="main-content">
         <div class="page-header">
-            <a href="{{ url_for('index') }}" class="back-link">&larr; Dashboard</a>
+            <a href="{{ url_for('analytics.index') }}" class="back-link">&larr; Dashboard</a>
             <h2>Analytics</h2>
         </div>
 
@@ -155,7 +155,7 @@
         {% if classes %}
         <div class="class-grid" id="classGrid">
             {% for cls in classes %}
-            <a href="{{ url_for('class_analytics', class_id=cls.class_id) }}" class="class-card"
+            <a href="{{ url_for('analytics.class_analytics', class_id=cls.class_id) }}" class="class-card"
                data-stage="{{ cls.stage_name }}" data-year="{{ cls.year_group }}" data-subject="{{ cls.subject_name }}">
                 <div class="cc-icon">&#128202;</div>
                 <div class="cc-name">{{ cls.class_name }}</div>
@@ -181,7 +181,7 @@
                     <td>
                         <span class="stu-name">{{ stu.name }}</span>
                         <span class="stu-year">{{ stu.year_group or '' }}</span>
-                        <a href="{{ url_for('student_progress', student_id=stu.student_id) }}" class="stu-link">View progress &rarr;</a>
+                        <a href="{{ url_for('analytics.student_progress', student_id=stu.student_id) }}" class="stu-link">View progress &rarr;</a>
                     </td>
                     <td class="stu-count">{{ stu.attempt_count }} assessment{{ 's' if stu.attempt_count != 1 }}</td>
                 </tr>

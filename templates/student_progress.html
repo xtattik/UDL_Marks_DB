@@ -176,19 +176,19 @@
     <div class="navbar">
         <h1>UDL Marks Database</h1>
         <nav>
-            <a href="{{ url_for('index') }}">Dashboard</a>
-            <a href="{{ url_for('marks_entry') }}">New Entry</a>
-            <a href="{{ url_for('bulk_entry') }}">Bulk Entry</a>
-            <a href="{{ url_for('import_marks') }}">Import</a>
-            <a href="{{ url_for('recent_entries') }}">History</a>
-            <a href="{{ url_for('analytics') }}">Analytics</a>
-            <a href="{{ url_for('settings') }}">Settings</a>
+            <a href="{{ url_for('analytics.index') }}">Dashboard</a>
+            <a href="{{ url_for('entry.marks_entry') }}">New Entry</a>
+            <a href="{{ url_for('entry.bulk_entry') }}">Bulk Entry</a>
+            <a href="{{ url_for('entry.import_marks') }}">Import</a>
+            <a href="{{ url_for('analytics.recent_entries') }}">History</a>
+            <a href="{{ url_for('analytics.analytics') }}">Analytics</a>
+            <a href="{{ url_for('admin.settings') }}">Settings</a>
         </nav>
     </div>
 
     <div class="main-content">
         <div class="page-header">
-            <a href="{{ url_for('analytics') }}" class="back-link">&larr; Analytics</a>
+            <a href="{{ url_for('analytics.analytics') }}" class="back-link">&larr; Analytics</a>
             <h2>Student Progress</h2>
         </div>
 
@@ -226,12 +226,12 @@
             </select>
 
             {% if current_subject_id or current_stage %}
-            <a href="{{ url_for('student_progress', student_id=student.student_id) }}" class="btn-reset">Clear filters</a>
+            <a href="{{ url_for('analytics.student_progress', student_id=student.student_id) }}" class="btn-reset">Clear filters</a>
             <span class="filter-badge">Filtered</span>
             {% endif %}
 
             <!-- Export CSV link — preserves current subject filter -->
-            <a href="{{ url_for('student_export', student_id=student.student_id,
+            <a href="{{ url_for('analytics.student_export', student_id=student.student_id,
                                 subject_id=current_subject_id if current_subject_id else '') }}"
                class="btn-export">&#11015; Export raw data</a>
         </form>
@@ -393,7 +393,7 @@
                 <h3>&#128196; Raw Assessment History</h3>
                 <div style="display:flex;align-items:center;gap:12px;">
                     <span style="font-size:13px;color:#999;">{{ history_rows | length }} record(s){% if current_subject_id %} for selected subject{% endif %}</span>
-                    <a href="{{ url_for('student_export', student_id=student.student_id,
+                    <a href="{{ url_for('analytics.student_export', student_id=student.student_id,
                                         subject_id=current_subject_id if current_subject_id else '') }}"
                        class="btn-export" style="font-size:12px;padding:6px 12px;">&#11015; Download CSV</a>
                 </div>

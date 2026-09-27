@@ -59,19 +59,19 @@
     <div class="navbar">
         <h1>UDL Marks Database</h1>
         <nav>
-            <a href="{{ url_for('index') }}">Dashboard</a>
-            <a href="{{ url_for('marks_entry') }}">New Entry</a>
-            <a href="{{ url_for('bulk_entry') }}">Bulk Entry</a>
-            <a href="{{ url_for('import_marks') }}">Import</a>
-            <a href="{{ url_for('recent_entries') }}">History</a>
-            <a href="{{ url_for('analytics') }}">Analytics</a>
-            <a href="{{ url_for('settings') }}" class="active">Settings</a>
+            <a href="{{ url_for('analytics.index') }}">Dashboard</a>
+            <a href="{{ url_for('entry.marks_entry') }}">New Entry</a>
+            <a href="{{ url_for('entry.bulk_entry') }}">Bulk Entry</a>
+            <a href="{{ url_for('entry.import_marks') }}">Import</a>
+            <a href="{{ url_for('analytics.recent_entries') }}">History</a>
+            <a href="{{ url_for('analytics.analytics') }}">Analytics</a>
+            <a href="{{ url_for('admin.settings') }}" class="active">Settings</a>
         </nav>
     </div>
 
     <div class="main-content">
         <div class="page-header">
-            <a href="{{ url_for('index') }}" class="back-link">&larr; Dashboard</a>
+            <a href="{{ url_for('analytics.index') }}" class="back-link">&larr; Dashboard</a>
             <h2>Settings</h2>
         </div>
 
@@ -83,9 +83,9 @@
                 <div class="card-desc">Browse, search, and edit student records. Change year group when students move classes.</div>
                 <div class="card-badge">{{ student_count }} students</div>
                 <div class="sub-links">
-                    <a href="{{ url_for('manage_students') }}" class="sub-link">Browse &amp; Edit Students &rarr;</a>
-                    <a href="{{ url_for('new_student') }}" class="sub-link">Add New Student &rarr;</a>
-                    <a href="{{ url_for('import_students') }}" class="sub-link">Import from CSV &rarr;</a>
+                    <a href="{{ url_for('admin.manage_students') }}" class="sub-link">Browse &amp; Edit Students &rarr;</a>
+                    <a href="{{ url_for('admin.new_student') }}" class="sub-link">Add New Student &rarr;</a>
+                    <a href="{{ url_for('admin.import_students') }}" class="sub-link">Import from CSV &rarr;</a>
                 </div>
             </div>
         </div>
@@ -97,8 +97,8 @@
                 <div class="card-title">Outcomes</div>
                 <div class="card-desc">View and assign subject &amp; stage to outcomes. Outcomes with no subject/stage won't appear in class heatmaps. Add new outcomes here before importing marks that reference them.</div>
                 <div class="sub-links">
-                    <a href="{{ url_for('manage_outcomes') }}" class="sub-link">Manage Outcomes &rarr;</a>
-                    <a href="{{ url_for('manage_outcomes', unset=1) }}" class="sub-link">Show Unassigned &rarr;</a>
+                    <a href="{{ url_for('admin.manage_outcomes') }}" class="sub-link">Manage Outcomes &rarr;</a>
+                    <a href="{{ url_for('admin.manage_outcomes', unset=1) }}" class="sub-link">Show Unassigned &rarr;</a>
                 </div>
             </div>
         </div>
@@ -111,8 +111,8 @@
                 <div class="card-desc">Add and manage classes. Use class codes (e.g. 9.1, 9.2) to distinguish multiple classes in the same year and subject. Bulk-import enrolments from a CSV to assign hundreds of students to classes in one step.</div>
                 <div class="card-badge">{{ class_count }} class{{ 'es' if class_count != 1 }}</div>
                 <div class="sub-links">
-                    <a href="{{ url_for('manage_classes') }}" class="sub-link">Manage Classes &rarr;</a>
-                    <a href="{{ url_for('import_enrollments') }}" class="sub-link">&#11015; Import Enrolments from CSV &rarr;</a>
+                    <a href="{{ url_for('admin.manage_classes') }}" class="sub-link">Manage Classes &rarr;</a>
+                    <a href="{{ url_for('admin.import_enrollments') }}" class="sub-link">&#11015; Import Enrolments from CSV &rarr;</a>
                 </div>
             </div>
             <div class="settings-card" style="cursor:default">
@@ -121,7 +121,7 @@
                 <div class="card-desc">Add new subjects to the database (e.g. Commerce, PDHPE). Once added, you can create classes for them.</div>
                 <div class="card-badge">{{ subject_count }} subject{{ 's' if subject_count != 1 }}</div>
                 <div class="sub-links">
-                    <a href="{{ url_for('manage_subjects') }}" class="sub-link">Manage Subjects &rarr;</a>
+                    <a href="{{ url_for('admin.manage_subjects') }}" class="sub-link">Manage Subjects &rarr;</a>
                 </div>
             </div>
         </div>

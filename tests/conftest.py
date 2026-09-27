@@ -15,15 +15,14 @@ def db_path(tmp_path):
 
 
 @pytest.fixture
-def app(db_path, monkeypatch):
-    import app as legacy
-    monkeypatch.setattr(legacy, 'DATABASE', db_path)
-    legacy.init_db()
-    legacy.seed_db()
-    legacy.init_db()  # second pass derives class enrolments, as a real restart did
+def app(db_path):
+    from udl import create_app
+    from udl.demo import seed_demo
+    application = create_app(db_path)
+    seed_demo(db_path)
     add_demo_attempts(db_path)
-    legacy.app.config['TESTING'] = True
-    return legacy.app
+    application.config['TESTING'] = True
+    return application
 
 
 @pytest.fixture

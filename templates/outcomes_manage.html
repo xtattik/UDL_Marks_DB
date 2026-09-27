@@ -83,19 +83,19 @@
     <div class="navbar">
         <h1>UDL Marks Database</h1>
         <nav>
-            <a href="{{ url_for('index') }}">Dashboard</a>
-            <a href="{{ url_for('marks_entry') }}">New Entry</a>
-            <a href="{{ url_for('bulk_entry') }}">Bulk Entry</a>
-            <a href="{{ url_for('import_marks') }}">Import</a>
-            <a href="{{ url_for('recent_entries') }}">History</a>
-            <a href="{{ url_for('analytics') }}">Analytics</a>
-            <a href="{{ url_for('settings') }}" class="active">Settings</a>
+            <a href="{{ url_for('analytics.index') }}">Dashboard</a>
+            <a href="{{ url_for('entry.marks_entry') }}">New Entry</a>
+            <a href="{{ url_for('entry.bulk_entry') }}">Bulk Entry</a>
+            <a href="{{ url_for('entry.import_marks') }}">Import</a>
+            <a href="{{ url_for('analytics.recent_entries') }}">History</a>
+            <a href="{{ url_for('analytics.analytics') }}">Analytics</a>
+            <a href="{{ url_for('admin.settings') }}" class="active">Settings</a>
         </nav>
     </div>
 
     <div class="main-content">
         <div class="page-header">
-            <a href="{{ url_for('settings') }}" class="back-link">&larr; Settings</a>
+            <a href="{{ url_for('admin.settings') }}" class="back-link">&larr; Settings</a>
             <h2>Outcomes</h2>
         </div>
 
@@ -111,7 +111,7 @@
         <div class="layout">
             <div>
                 <!-- Filters -->
-                <form method="GET" action="{{ url_for('manage_outcomes') }}">
+                <form method="GET" action="{{ url_for('admin.manage_outcomes') }}">
                     <div class="filter-bar">
                         <select name="subject">
                             <option value="">All Subjects</option>
@@ -127,10 +127,10 @@
                         </select>
                         <button type="submit" class="btn-filter">Filter</button>
                         {% if f_subject or f_stage or f_unset %}
-                        <a href="{{ url_for('manage_outcomes') }}" class="btn-clear">Clear</a>
+                        <a href="{{ url_for('admin.manage_outcomes') }}" class="btn-clear">Clear</a>
                         {% endif %}
                         {% if unset_count %}
-                        <a href="{{ url_for('manage_outcomes', unset=1) }}"
+                        <a href="{{ url_for('admin.manage_outcomes', unset=1) }}"
                            class="unset-badge" title="Show outcomes with no subject/stage assigned">
                             &#9888; {{ unset_count }} unassigned
                         </a>
@@ -164,7 +164,7 @@
                                     {% if unassigned %}<span class="badge badge-warn" title="No subject or stage set">Unassigned</span>{% endif %}
                                 </td>
                                 <td>
-                                    <form method="POST" action="{{ url_for('manage_outcomes') }}" class="assign-form">
+                                    <form method="POST" action="{{ url_for('admin.manage_outcomes') }}" class="assign-form">
                                         <input type="hidden" name="action" value="update">
                                         <input type="hidden" name="outcome_id" value="{{ o.outcome_id }}">
                                         <select name="subject_id">
@@ -198,7 +198,7 @@
                 {% if error %}
                 <div class="alert-error">{{ error }}</div>
                 {% endif %}
-                <form method="POST" action="{{ url_for('manage_outcomes') }}">
+                <form method="POST" action="{{ url_for('admin.manage_outcomes') }}">
                     <input type="hidden" name="action" value="add">
                     <div class="form-group">
                         <label>Code *</label>

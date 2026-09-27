@@ -84,19 +84,19 @@
     <div class="navbar">
         <h1>UDL Marks Database</h1>
         <nav>
-            <a href="{{ url_for('index') }}">Dashboard</a>
-            <a href="{{ url_for('marks_entry') }}">New Entry</a>
-            <a href="{{ url_for('bulk_entry') }}">Bulk Entry</a>
-            <a href="{{ url_for('import_marks') }}">Import</a>
-            <a href="{{ url_for('recent_entries') }}">History</a>
-            <a href="{{ url_for('analytics') }}">Analytics</a>
-            <a href="{{ url_for('settings') }}" class="active">Settings</a>
+            <a href="{{ url_for('analytics.index') }}">Dashboard</a>
+            <a href="{{ url_for('entry.marks_entry') }}">New Entry</a>
+            <a href="{{ url_for('entry.bulk_entry') }}">Bulk Entry</a>
+            <a href="{{ url_for('entry.import_marks') }}">Import</a>
+            <a href="{{ url_for('analytics.recent_entries') }}">History</a>
+            <a href="{{ url_for('analytics.analytics') }}">Analytics</a>
+            <a href="{{ url_for('admin.settings') }}" class="active">Settings</a>
         </nav>
     </div>
 
     <div class="main-content">
         <div class="page-header">
-            <a href="{{ url_for('manage_classes') }}" class="back-link">&larr; Classes</a>
+            <a href="{{ url_for('admin.manage_classes') }}" class="back-link">&larr; Classes</a>
             <h2>{{ cls.class_name }}</h2>
         </div>
         <p class="page-sub">{{ cls.stage_name }} &middot; {{ cls.year_group }} &middot; Manage which students are enrolled in this class</p>
@@ -135,7 +135,7 @@
             <!-- Search & add -->
             <div class="panel">
                 <h3>Add Students</h3>
-                <form method="GET" action="{{ url_for('class_roster', class_id=cls.class_id) }}" class="search-form">
+                <form method="GET" action="{{ url_for('admin.class_roster', class_id=cls.class_id) }}" class="search-form">
                     <input type="text" name="q" value="{{ q }}" placeholder="Name or student ID…" autofocus>
                     <button type="submit" class="btn-search">Search</button>
                 </form>

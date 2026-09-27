@@ -107,13 +107,13 @@
     <div class="navbar">
         <h1>UDL Marks Database</h1>
         <nav>
-            <a href="{{ url_for('index') }}" class="active">Dashboard</a>
-            <a href="{{ url_for('marks_entry') }}">New Entry</a>
-            <a href="{{ url_for('bulk_entry') }}">Bulk Entry</a>
-            <a href="{{ url_for('import_marks') }}">Import</a>
-            <a href="{{ url_for('recent_entries') }}">History</a>
-            <a href="{{ url_for('analytics') }}">Analytics</a>
-            <a href="{{ url_for('settings') }}">Settings</a>
+            <a href="{{ url_for('analytics.index') }}" class="active">Dashboard</a>
+            <a href="{{ url_for('entry.marks_entry') }}">New Entry</a>
+            <a href="{{ url_for('entry.bulk_entry') }}">Bulk Entry</a>
+            <a href="{{ url_for('entry.import_marks') }}">Import</a>
+            <a href="{{ url_for('analytics.recent_entries') }}">History</a>
+            <a href="{{ url_for('analytics.analytics') }}">Analytics</a>
+            <a href="{{ url_for('admin.settings') }}">Settings</a>
         </nav>
     </div>
 
@@ -138,17 +138,17 @@
         </div>
 
         <div class="quick-actions">
-            <a href="{{ url_for('marks_entry') }}" class="action-card">
+            <a href="{{ url_for('entry.marks_entry') }}" class="action-card">
                 <div class="icon">&#9998;</div>
                 <h3>Log Marks</h3>
                 <p>Enter assessment marks for a student</p>
             </a>
-            <a href="{{ url_for('recent_entries') }}" class="action-card">
+            <a href="{{ url_for('analytics.recent_entries') }}" class="action-card">
                 <div class="icon">&#128203;</div>
                 <h3>View History</h3>
                 <p>Browse all submitted entries</p>
             </a>
-            <a href="{{ url_for('analytics') }}" class="action-card">
+            <a href="{{ url_for('analytics.analytics') }}" class="action-card">
                 <div class="icon">&#128202;</div>
                 <h3>Analytics</h3>
                 <p>Heatmaps, progress &amp; sparklines</p>
@@ -156,7 +156,7 @@
         </div>
 
         <div class="recent-section">
-            <h2>Recent Entries <a href="{{ url_for('recent_entries') }}">View All &rarr;</a></h2>
+            <h2>Recent Entries <a href="{{ url_for('analytics.recent_entries') }}">View All &rarr;</a></h2>
             {% if recent %}
             <table>
                 <thead>
@@ -171,7 +171,7 @@
                     {% for entry in recent %}
                     <tr>
                         <td><strong>{{ entry.assessment_title }}</strong></td>
-                        <td><a href="{{ url_for('student_progress', student_id=entry.student_id) }}" style="color:#3498db;text-decoration:none;font-weight:500;">{{ entry.first_name }} {{ entry.last_name }}</a></td>
+                        <td><a href="{{ url_for('analytics.student_progress', student_id=entry.student_id) }}" style="color:#3498db;text-decoration:none;font-weight:500;">{{ entry.first_name }} {{ entry.last_name }}</a></td>
                         <td><span class="badge">{{ entry.class_name }}</span></td>
                         <td>{{ entry.attempt_date }}</td>
                     </tr>

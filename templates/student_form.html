@@ -45,19 +45,19 @@
     <div class="navbar">
         <h1>UDL Marks Database</h1>
         <nav>
-            <a href="{{ url_for('index') }}">Dashboard</a>
-            <a href="{{ url_for('marks_entry') }}">New Entry</a>
-            <a href="{{ url_for('bulk_entry') }}">Bulk Entry</a>
-            <a href="{{ url_for('import_marks') }}">Import</a>
-            <a href="{{ url_for('recent_entries') }}">History</a>
-            <a href="{{ url_for('analytics') }}">Analytics</a>
-            <a href="{{ url_for('settings') }}" class="active">Settings</a>
+            <a href="{{ url_for('analytics.index') }}">Dashboard</a>
+            <a href="{{ url_for('entry.marks_entry') }}">New Entry</a>
+            <a href="{{ url_for('entry.bulk_entry') }}">Bulk Entry</a>
+            <a href="{{ url_for('entry.import_marks') }}">Import</a>
+            <a href="{{ url_for('analytics.recent_entries') }}">History</a>
+            <a href="{{ url_for('analytics.analytics') }}">Analytics</a>
+            <a href="{{ url_for('admin.settings') }}" class="active">Settings</a>
         </nav>
     </div>
 
     <div class="main-content">
         <div class="page-header">
-            <a href="{{ url_for('manage_students') }}" class="back-link">&larr; Students</a>
+            <a href="{{ url_for('admin.manage_students') }}" class="back-link">&larr; Students</a>
             <h2>{{ 'Edit Student' if mode == 'edit' else 'New Student' }}</h2>
         </div>
 
@@ -107,7 +107,7 @@
                 {% endif %}
 
                 <div class="form-actions">
-                    <a href="{{ url_for('manage_students') }}" class="btn btn-outline">Cancel</a>
+                    <a href="{{ url_for('admin.manage_students') }}" class="btn btn-outline">Cancel</a>
                     <button type="submit" class="btn btn-primary">{{ 'Save Changes' if mode == 'edit' else 'Add Student' }}</button>
                 </div>
             </form>

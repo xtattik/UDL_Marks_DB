@@ -64,26 +64,26 @@
     <div class="navbar">
         <h1>UDL Marks Database</h1>
         <nav>
-            <a href="{{ url_for('index') }}">Dashboard</a>
-            <a href="{{ url_for('marks_entry') }}">New Entry</a>
-            <a href="{{ url_for('bulk_entry') }}">Bulk Entry</a>
-            <a href="{{ url_for('import_marks') }}">Import</a>
-            <a href="{{ url_for('recent_entries') }}">History</a>
-            <a href="{{ url_for('analytics') }}">Analytics</a>
-            <a href="{{ url_for('settings') }}" class="active">Settings</a>
+            <a href="{{ url_for('analytics.index') }}">Dashboard</a>
+            <a href="{{ url_for('entry.marks_entry') }}">New Entry</a>
+            <a href="{{ url_for('entry.bulk_entry') }}">Bulk Entry</a>
+            <a href="{{ url_for('entry.import_marks') }}">Import</a>
+            <a href="{{ url_for('analytics.recent_entries') }}">History</a>
+            <a href="{{ url_for('analytics.analytics') }}">Analytics</a>
+            <a href="{{ url_for('admin.settings') }}" class="active">Settings</a>
         </nav>
     </div>
 
     <div class="main-content">
         <div class="page-header">
             <div class="page-header-left">
-                <a href="{{ url_for('settings') }}" class="back-link">&larr; Settings</a>
+                <a href="{{ url_for('admin.settings') }}" class="back-link">&larr; Settings</a>
                 <h2>Students</h2>
             </div>
-            <a href="{{ url_for('new_student') }}" class="btn btn-primary">+ Add Student</a>
+            <a href="{{ url_for('admin.new_student') }}" class="btn btn-primary">+ Add Student</a>
         </div>
 
-        <form method="GET" action="{{ url_for('manage_students') }}">
+        <form method="GET" action="{{ url_for('admin.manage_students') }}">
             <div class="toolbar">
                 <input type="text" name="q" value="{{ q }}" placeholder="Search by name or student ID…" autofocus>
                 <select name="year">
@@ -94,7 +94,7 @@
                 </select>
                 <button type="submit" class="btn btn-primary">Search</button>
                 {% if q or current_year %}
-                <a href="{{ url_for('manage_students') }}" class="btn btn-outline">Clear</a>
+                <a href="{{ url_for('admin.manage_students') }}" class="btn btn-outline">Clear</a>
                 {% endif %}
                 <span class="count-label">{{ students|length }} student{{ 's' if students|length != 1 }}</span>
             </div>
@@ -122,8 +122,8 @@
                         <td style="color:#aaa;font-size:13px">{{ stu.enrollment_date or '—' }}</td>
                         <td style="color:#aaa;font-size:13px">{{ stu.attempt_count }}</td>
                         <td style="text-align:right">
-                            <a href="{{ url_for('edit_student', student_id=stu.student_id) }}" class="btn btn-outline btn-sm">Edit</a>
-                            <a href="{{ url_for('student_progress', student_id=stu.student_id) }}" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
+                            <a href="{{ url_for('admin.edit_student', student_id=stu.student_id) }}" class="btn btn-outline btn-sm">Edit</a>
+                            <a href="{{ url_for('analytics.student_progress', student_id=stu.student_id) }}" class="btn btn-outline btn-sm" style="margin-left:6px">Progress &rarr;</a>
                         </td>
                     </tr>
                     {% endfor %}
