@@ -82,11 +82,17 @@ def marks_entry():
             conn.close()
             return redirect(url_for('analytics.index'))
 
-        except Exception as e:
+        except (KeyError, ValueError) as e:
             conn.rollback()
             conn.close()
-            print(f"marks_entry error: {e}")
-            return f"Error saving marks: {e}", 500
+            return render_template(
+                'error.html', title='Marks not saved',
+                message=f'Part of the form was missing or invalid ({e}). '
+                        'Go back, check the entry and try again.'), 400
+        except Exception:
+            conn.rollback()
+            conn.close()
+            raise
 
     conn.close()
     return render_template('marks_entry.html',

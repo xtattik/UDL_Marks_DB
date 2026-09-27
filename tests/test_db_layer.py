@@ -54,3 +54,39 @@ def test_writer_gives_up_after_busy_timeout(app, db_path):
         writer.close()
         blocker.rollback()
         blocker.close()
+
+
+def test_locked_database_shows_not_saved_page(app, client, db_path):
+    app.config['DB_BUSY_TIMEOUT_MS'] = 100
+    blocker = connect(db_path)
+    blocker.execute("INSERT INTO subjects (subject_name) VALUES ('Blocker')")
+    try:
+        resp = client.post('/settings/subjects', data={'subject_name': 'Drama'})
+    finally:
+        blocker.rollback()
+        blocker.close()
+    assert resp.status_code == 503
+    assert 'not saved' in resp.get_data(as_text=True)
+    assert q(db_path, "SELECT COUNT(*) FROM subjects WHERE subject_name = 'Drama'") == [(0,)]
+
+
+def test_invalid_single_entry_shows_friendly_error(client):
+    resp = client.post('/marks/new', data={'assessment_title': 'No student', 'outcome_ids': '1'})
+    assert resp.status_code == 400
+    text = resp.get_data(as_text=True)
+    assert 'Marks not saved' in text
+    assert 'Traceback' not in text
+
+
+def test_unexpected_error_shows_generic_page(app, client, monkeypatch):
+    app.config['PROPAGATE_EXCEPTIONS'] = False
+    import udl.analytics
+
+    def boom(*args, **kwargs):
+        raise RuntimeError('kaboom')
+    monkeypatch.setattr(udl.analytics, 'all_classes', boom)
+    resp = client.get('/')
+    assert resp.status_code == 500
+    text = resp.get_data(as_text=True)
+    assert 'Something went wrong' in text
+    assert 'kaboom' not in text
