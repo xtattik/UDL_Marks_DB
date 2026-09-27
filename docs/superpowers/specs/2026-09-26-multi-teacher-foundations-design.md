@@ -58,7 +58,8 @@ into a `udl/` package, with one Flask blueprint per area:
 | Module | Responsibility |
 |---|---|
 | `udl/__init__.py` | `create_app(db_path=None)`: config, secret key, blueprints, CSRF, login gate |
-| `udl/db.py` | Connections, pragmas, path safety check, schema, migrations, `live_*` views, shared query helpers (e.g. `class_label_sql`) |
+| `udl/db.py` | Connections, pragmas, schema and migrations, `live_*` views, shared query helpers |
+| `udl/location.py` | Startup path safety check (OneDrive/WebDAV refusal, drive-letter resolution) |
 | `udl/auth.py` | Login/logout, first-admin setup, password change, `login_required` / `admin_required`, CSRF token helper |
 | `udl/entry.py` | Single entry, bulk entry, CSV import, batches, edit/delete/restore of marks, duplicate check |
 | `udl/analytics.py` | Dashboard, history, analytics, class heatmap, student progress, CSV export |

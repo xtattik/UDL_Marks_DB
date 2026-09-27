@@ -6,6 +6,7 @@ from pathlib import Path
 from flask import Flask, render_template
 
 from . import db
+from .location import unsafe_location_reason
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DB_PATH = ROOT / 'udl_marks_db.sqlite'
@@ -13,10 +14,9 @@ DEFAULT_DB_PATH = ROOT / 'udl_marks_db.sqlite'
 
 def create_app(db_path=None):
     app = Flask(__name__, template_folder=str(ROOT / 'templates'))
-    app.config['DATABASE'] = str(db_path or os.environ.get('UDL_DB_PATH') or DEFAULT_DB_PATH)
+    path = str(db_path or os.environ.get('UDL_DB_PATH') or DEFAULT_DB_PATH)
+    app.config['DATABASE'] = path
     app.config['DB_BUSY_TIMEOUT_MS'] = db.BUSY_TIMEOUT_MS
-
-    db.migrate(app.config['DATABASE'])
 
     from .admin import bp as admin_bp
     from .analytics import bp as analytics_bp
@@ -24,6 +24,21 @@ def create_app(db_path=None):
     app.register_blueprint(analytics_bp)
     app.register_blueprint(entry_bp)
     app.register_blueprint(admin_bp)
+
+    problem = unsafe_location_reason(path)
+    if problem:
+        print('\n*** UDL Marks DB will not open this database ***\n' + problem + '\n')
+        app.config['DB_STATE'], app.config['DB_PROBLEM'] = 'unsafe', problem
+    else:
+        db.migrate(path)
+        app.config['DB_STATE'] = 'ready'
+
+    @app.before_request
+    def gate_on_database_state():
+        if app.config['DB_STATE'] == 'unsafe':
+            return render_template('error.html', title='Database location is not safe',
+                                   message=app.config['DB_PROBLEM']), 503
+        return None
 
     @app.errorhandler(sqlite3.OperationalError)
     def database_unavailable(err):
