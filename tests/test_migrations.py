@@ -83,3 +83,18 @@ def test_create_blank_database_marks_it_seeded(tmp_path):
     assert version(path) == LATEST
     assert q(path, "SELECT value FROM _meta WHERE key = 'seeded'") == [('true',)]
     assert q(path, "SELECT COUNT(*) FROM students") == [(0,)]
+
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def test_live_attempts_view_exists_and_returns_attempts(app, db_path):
+    assert q(db_path, "SELECT COUNT(*) FROM live_attempts") == [(6,)]
+
+
+def test_report_modules_only_read_live_attempts():
+    import re
+    for module in ('analytics.py', 'admin.py'):
+        source = (ROOT / 'udl' / module).read_text(encoding='utf-8')
+        raw = re.findall(r'\b(?:FROM|JOIN)\s+attempts\b', source, flags=re.IGNORECASE)
+        assert raw == [], f'{module} reads the raw attempts table: {raw}'

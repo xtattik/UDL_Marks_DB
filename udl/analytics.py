@@ -19,18 +19,18 @@ def index():
     today = date.today().isoformat()
     c.execute("SELECT COUNT(*) FROM students")
     students = c.fetchone()[0]
-    c.execute("SELECT COUNT(*) FROM attempts")
+    c.execute("SELECT COUNT(*) FROM live_attempts")
     attempts = c.fetchone()[0]
     c.execute("SELECT COUNT(*) FROM outcomes")
     outcomes_count = c.fetchone()[0]
-    c.execute("SELECT COUNT(*) FROM attempts WHERE attempt_date = ?", (today,))
+    c.execute("SELECT COUNT(*) FROM live_attempts WHERE attempt_date = ?", (today,))
     today_count = c.fetchone()[0]
 
     c.execute(f"""
         SELECT a.attempt_id, a.assessment_title, a.attempt_date,
                s.student_id, s.first_name, s.last_name,
                {class_label_sql('c')} AS class_name
-        FROM attempts a
+        FROM live_attempts a
         JOIN students s ON a.student_id = s.student_id
         LEFT JOIN classes c    ON a.class_id   = c.class_id
         LEFT JOIN subjects subj ON c.subject_id = subj.subject_id
@@ -59,7 +59,7 @@ def recent_entries():
     conn = get_db_connection()
     c = conn.cursor()
 
-    c.execute("SELECT COUNT(*) FROM attempts")
+    c.execute("SELECT COUNT(*) FROM live_attempts")
     total = c.fetchone()[0]
     total_pages = max(1, (total + per_page - 1) // per_page)
 
@@ -68,7 +68,7 @@ def recent_entries():
                s.student_id, s.first_name, s.last_name,
                {class_label_sql('cl')} AS class_name,
                GROUP_CONCAT(o.outcome_code, ', ') AS outcomes
-        FROM attempts a
+        FROM live_attempts a
         JOIN students s ON a.student_id = s.student_id
         LEFT JOIN classes cl   ON a.class_id   = cl.class_id
         LEFT JOIN subjects subj ON cl.subject_id = subj.subject_id
@@ -115,7 +115,7 @@ def student_progress(student_id):
         FROM scoring_detail sd
         JOIN attempt_outcomes ao ON sd.attempt_outcome_id = ao.attempt_outcome_id
         JOIN outcomes o          ON ao.outcome_id         = o.outcome_id
-        JOIN attempts a          ON ao.attempt_id         = a.attempt_id
+        JOIN live_attempts a          ON ao.attempt_id         = a.attempt_id
         LEFT JOIN subjects subj  ON o.subject_id          = subj.subject_id
         LEFT JOIN stages   sg    ON o.stage_id            = sg.stage_id
         WHERE a.student_id = ?{extra}
@@ -180,7 +180,7 @@ def student_progress(student_id):
           AND o.outcome_id NOT IN (
               SELECT DISTINCT ao.outcome_id
               FROM attempt_outcomes ao
-              JOIN attempts a ON ao.attempt_id = a.attempt_id
+              JOIN live_attempts a ON ao.attempt_id = a.attempt_id
               WHERE a.student_id = ?
           )
         {gaps_extra}
@@ -210,7 +210,7 @@ def student_progress(student_id):
         FROM scoring_detail sd
         JOIN attempt_outcomes ao ON sd.attempt_outcome_id = ao.attempt_outcome_id
         JOIN outcomes o          ON ao.outcome_id         = o.outcome_id
-        JOIN attempts a          ON ao.attempt_id         = a.attempt_id
+        JOIN live_attempts a          ON ao.attempt_id         = a.attempt_id
         LEFT JOIN classes  cl    ON a.class_id            = cl.class_id
         LEFT JOIN subjects subj  ON cl.subject_id         = subj.subject_id
         WHERE a.student_id = ?{hist_extra}
@@ -254,7 +254,7 @@ def analytics():
         FROM classes c
         JOIN subjects subj ON c.subject_id = subj.subject_id
         JOIN stages sg ON c.stage_id = sg.stage_id
-        LEFT JOIN attempts a ON c.class_id = a.class_id
+        LEFT JOIN live_attempts a ON c.class_id = a.class_id
         GROUP BY c.class_id
         ORDER BY c.year_group, subj.subject_name
     """)
@@ -269,7 +269,7 @@ def analytics():
         FROM students s
         LEFT JOIN stage_years sy ON s.year_group = sy.year_group
         LEFT JOIN stages sg ON sy.stage_id = sg.stage_id
-        LEFT JOIN attempts a ON s.student_id = a.student_id
+        LEFT JOIN live_attempts a ON s.student_id = a.student_id
         GROUP BY s.student_id
         ORDER BY s.last_name, s.first_name
     """)
@@ -335,7 +335,7 @@ def class_analytics(class_id):
         FROM scoring_detail sd
         JOIN attempt_outcomes ao ON sd.attempt_outcome_id = ao.attempt_outcome_id
         JOIN outcomes o          ON ao.outcome_id         = o.outcome_id
-        JOIN attempts a          ON ao.attempt_id         = a.attempt_id
+        JOIN live_attempts a          ON ao.attempt_id         = a.attempt_id
         JOIN students s          ON a.student_id          = s.student_id
         WHERE (
             a.class_id = ?
@@ -425,7 +425,7 @@ def student_export(student_id):
         FROM scoring_detail sd
         JOIN attempt_outcomes ao ON sd.attempt_outcome_id = ao.attempt_outcome_id
         JOIN outcomes o          ON ao.outcome_id         = o.outcome_id
-        JOIN attempts a          ON ao.attempt_id         = a.attempt_id
+        JOIN live_attempts a          ON ao.attempt_id         = a.attempt_id
         LEFT JOIN classes  cl    ON a.class_id            = cl.class_id
         LEFT JOIN subjects subj  ON cl.subject_id         = subj.subject_id
         WHERE a.student_id = ?{extra}

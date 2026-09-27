@@ -42,7 +42,7 @@ def manage_students():
         SELECT s.student_id, s.first_name, s.last_name, s.year_group, s.enrollment_date,
                COUNT(DISTINCT a.attempt_id) AS attempt_count
         FROM students s
-        LEFT JOIN attempts a ON s.student_id = a.student_id
+        LEFT JOIN live_attempts a ON s.student_id = a.student_id
     """
     if where:
         sql += " WHERE " + " AND ".join(where)

@@ -197,7 +197,13 @@ def _m002_dedupe_classes(conn):
     conn.execute(f"DELETE FROM classes WHERE class_id NOT IN ({canonical})")
 
 
-MIGRATIONS = [_m001_baseline, _m002_dedupe_classes]
+def _m003_live_attempts_view(conn):
+    """Every report reads attempts through this view, so hidden (soft-deleted) marks
+    can be excluded in one place. Until soft delete exists it shows everything."""
+    conn.execute("CREATE VIEW IF NOT EXISTS live_attempts AS SELECT * FROM attempts")
+
+
+MIGRATIONS = [_m001_baseline, _m002_dedupe_classes, _m003_live_attempts_view]
 
 
 def schema_version(conn):
