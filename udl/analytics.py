@@ -5,7 +5,7 @@ from datetime import date
 
 from flask import Blueprint, Response, render_template, request
 
-from .db import all_classes, get_db_connection
+from .db import all_classes, class_label_sql, get_db_connection
 from .scoring import BANDS, DISCREPANCY_THRESHOLD, MAX_SCORE, score_band, sparkline_svg
 
 bp = Blueprint('analytics', __name__)
@@ -26,10 +26,10 @@ def index():
     c.execute("SELECT COUNT(*) FROM attempts WHERE attempt_date = ?", (today,))
     today_count = c.fetchone()[0]
 
-    c.execute("""
+    c.execute(f"""
         SELECT a.attempt_id, a.assessment_title, a.attempt_date,
                s.student_id, s.first_name, s.last_name,
-               subj.subject_name || ' ' || c.year_group AS class_name
+               {class_label_sql('c')} AS class_name
         FROM attempts a
         JOIN students s ON a.student_id = s.student_id
         LEFT JOIN classes c    ON a.class_id   = c.class_id
@@ -63,10 +63,10 @@ def recent_entries():
     total = c.fetchone()[0]
     total_pages = max(1, (total + per_page - 1) // per_page)
 
-    c.execute("""
+    c.execute(f"""
         SELECT a.attempt_id, a.assessment_title, a.attempt_date,
                s.student_id, s.first_name, s.last_name,
-               subj.subject_name || ' ' || cl.year_group AS class_name,
+               {class_label_sql('cl')} AS class_name,
                GROUP_CONCAT(o.outcome_code, ', ') AS outcomes
         FROM attempts a
         JOIN students s ON a.student_id = s.student_id
@@ -201,9 +201,7 @@ def student_progress(student_id):
                COALESCE(subj.subject_name, '') AS subject_name,
                CASE
                    WHEN cl.class_id IS NOT NULL THEN
-                       subj.subject_name || ' ' || cl.year_group ||
-                       CASE WHEN cl.class_code IS NOT NULL AND cl.class_code != ''
-                            THEN ' (' || cl.class_code || ')' ELSE '' END
+                       {class_label_sql('cl')}
                    ELSE 'Cross-curricular'
                END AS class_name,
                o.outcome_code, o.outcome_name,
@@ -245,9 +243,9 @@ def analytics():
     conn = get_db_connection()
     c = conn.cursor()
 
-    c.execute("""
+    c.execute(f"""
         SELECT c.class_id,
-               subj.subject_name || ' ' || c.year_group AS class_name,
+               {class_label_sql('c')} AS class_name,
                subj.subject_name,
                c.year_group,
                sg.stage_name,
@@ -308,11 +306,9 @@ def class_analytics(class_id):
     conn = get_db_connection()
     c = conn.cursor()
 
-    c.execute("""
+    c.execute(f"""
         SELECT c.class_id, c.subject_id, c.stage_id,
-               subj.subject_name || ' ' || c.year_group ||
-                   CASE WHEN c.class_code IS NOT NULL AND c.class_code != ''
-                        THEN ' (' || c.class_code || ')' ELSE '' END AS class_name
+               {class_label_sql('c')} AS class_name
         FROM classes c
         JOIN subjects subj ON c.subject_id = subj.subject_id
         WHERE c.class_id = ?
@@ -420,9 +416,7 @@ def student_export(student_id):
                COALESCE(subj.subject_name, '') AS subject_name,
                CASE
                    WHEN cl.class_id IS NOT NULL THEN
-                       subj.subject_name || ' ' || cl.year_group ||
-                       CASE WHEN cl.class_code IS NOT NULL AND cl.class_code != ''
-                            THEN ' (' || cl.class_code || ')' ELSE '' END
+                       {class_label_sql('cl')}
                    ELSE 'Cross-curricular'
                END AS class_name,
                o.outcome_code, o.outcome_name,

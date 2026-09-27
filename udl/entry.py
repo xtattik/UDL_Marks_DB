@@ -5,7 +5,7 @@ from datetime import date
 
 from flask import Blueprint, jsonify, redirect, render_template, request, url_for
 
-from .db import get_db_connection
+from .db import class_label_sql, get_db_connection
 from .scoring import MAX_SCORE
 
 bp = Blueprint('entry', __name__)
@@ -16,11 +16,9 @@ def marks_entry():
     conn = get_db_connection()
     c = conn.cursor()
 
-    c.execute("""
+    c.execute(f"""
         SELECT c.class_id AS id,
-               subj.subject_name || ' ' || c.year_group ||
-                   CASE WHEN c.class_code IS NOT NULL AND c.class_code != ''
-                        THEN ' (' || c.class_code || ')' ELSE '' END AS class_name,
+               {class_label_sql('c')} AS class_name,
                subj.subject_name,
                c.year_group,
                c.stage_id,
@@ -103,11 +101,9 @@ def bulk_entry():
     conn = get_db_connection()
     c = conn.cursor()
 
-    c.execute("""
+    c.execute(f"""
         SELECT c.class_id AS id,
-               subj.subject_name || ' ' || c.year_group ||
-                   CASE WHEN c.class_code IS NOT NULL AND c.class_code != ''
-                        THEN ' (' || c.class_code || ')' ELSE '' END AS class_name,
+               {class_label_sql('c')} AS class_name,
                subj.subject_name, c.year_group, c.stage_id, sg.stage_name
         FROM classes c
         JOIN subjects subj ON c.subject_id = subj.subject_id
@@ -196,11 +192,9 @@ def import_marks():
     conn = get_db_connection()
     c = conn.cursor()
 
-    c.execute("""
+    c.execute(f"""
         SELECT c.class_id AS id,
-               subj.subject_name || ' ' || c.year_group ||
-                   CASE WHEN c.class_code IS NOT NULL AND c.class_code != ''
-                        THEN ' (' || c.class_code || ')' ELSE '' END AS class_name,
+               {class_label_sql('c')} AS class_name,
                subj.subject_name, c.year_group, sg.stage_name
         FROM classes c
         JOIN subjects subj ON c.subject_id = subj.subject_id

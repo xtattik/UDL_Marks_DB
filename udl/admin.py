@@ -6,7 +6,7 @@ from datetime import date
 
 from flask import Blueprint, redirect, render_template, request, url_for
 
-from .db import all_classes, get_db_connection
+from .db import all_classes, class_label_sql, get_db_connection
 
 bp = Blueprint('admin', __name__)
 
@@ -272,11 +272,9 @@ def class_roster(class_id):
     conn = get_db_connection()
     c = conn.cursor()
 
-    cls = c.execute("""
+    cls = c.execute(f"""
         SELECT c.class_id,
-               subj.subject_name || ' ' || c.year_group ||
-                   CASE WHEN c.class_code IS NOT NULL AND c.class_code != ''
-                        THEN ' (' || c.class_code || ')' ELSE '' END AS class_name,
+               {class_label_sql('c')} AS class_name,
                c.year_group, sg.stage_name
         FROM classes c
         JOIN subjects subj ON c.subject_id = subj.subject_id

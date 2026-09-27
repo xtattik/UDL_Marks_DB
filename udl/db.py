@@ -217,11 +217,9 @@ def init_db(db_path):
 
 
 def all_classes(cursor):
-    cursor.execute("""
+    cursor.execute(f"""
         SELECT c.class_id,
-               subj.subject_name || ' ' || c.year_group ||
-                   CASE WHEN c.class_code IS NOT NULL AND c.class_code != ''
-                        THEN ' (' || c.class_code || ')' ELSE '' END AS class_name,
+               {class_label_sql('c')} AS class_name,
                subj.subject_name,
                c.year_group,
                sg.stage_name,
@@ -232,3 +230,13 @@ def all_classes(cursor):
         ORDER BY c.year_group, subj.subject_name, c.class_code
     """)
     return cursor.fetchall()
+
+
+def class_label_sql(cls='c', subj='subj'):
+    """SQL expression for a class's display name, e.g. 'Science Year 9 (9.1)'.
+
+    `cls` and `subj` are the table aliases used in the calling query.
+    """
+    return (f"{subj}.subject_name || ' ' || {cls}.year_group || "
+            f"CASE WHEN {cls}.class_code IS NOT NULL AND {cls}.class_code != '' "
+            f"THEN ' (' || {cls}.class_code || ')' ELSE '' END")
