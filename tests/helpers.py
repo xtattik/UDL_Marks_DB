@@ -35,15 +35,17 @@ def outcome_id(db_path, code):
 def add_demo_attempts(db_path):
     """Insert DEMO_ATTEMPTS with raw SQL so the data is identical before and after refactors."""
     conn = sqlite3.connect(db_path)
-    for aid, sid, cls, day, title, scores in DEMO_ATTEMPTS:
-        cid = class_id(db_path, *cls) if cls else None
-        conn.execute(
-            "INSERT INTO attempts (attempt_id, student_id, class_id, attempt_date, assessment_title) "
-            "VALUES (?, ?, ?, ?, ?)", (aid, sid, cid, day, title))
-        for code, score in scores:
-            cur = conn.execute("INSERT INTO attempt_outcomes (attempt_id, outcome_id) VALUES (?, ?)",
-                               (aid, outcome_id(db_path, code)))
-            conn.execute("INSERT INTO scoring_detail (attempt_outcome_id, score) VALUES (?, ?)",
-                         (cur.lastrowid, score))
-    conn.commit()
-    conn.close()
+    try:
+        for aid, sid, cls, day, title, scores in DEMO_ATTEMPTS:
+            cid = class_id(db_path, *cls) if cls else None
+            conn.execute(
+                "INSERT INTO attempts (attempt_id, student_id, class_id, attempt_date, assessment_title) "
+                "VALUES (?, ?, ?, ?, ?)", (aid, sid, cid, day, title))
+            for code, score in scores:
+                cur = conn.execute("INSERT INTO attempt_outcomes (attempt_id, outcome_id) VALUES (?, ?)",
+                                   (aid, outcome_id(db_path, code)))
+                conn.execute("INSERT INTO scoring_detail (attempt_outcome_id, score) VALUES (?, ?)",
+                             (cur.lastrowid, score))
+        conn.commit()
+    finally:
+        conn.close()
