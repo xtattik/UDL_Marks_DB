@@ -46,15 +46,17 @@ if errorlevel 1 (
   pause & exit /b 1
 )
 
-echo [4/7] Installing Flask...
-"%DIST_DIR%\python\python.exe" -m pip install flask --no-warn-script-location -q
+echo [4/7] Installing dependencies...
+"%DIST_DIR%\python\python.exe" -m pip install -r requirements.txt --no-warn-script-location -q
 if errorlevel 1 (
-  echo  ERROR: Flask installation failed.
+  echo  ERROR: Dependency installation failed.
   pause & exit /b 1
 )
 
 echo [5/7] Copying application files...
 copy /y app.py          "%DIST_DIR%\"          > nul
+xcopy /e /i /q /y udl "%DIST_DIR%\udl" > nul
+if exist "%DIST_DIR%\udl\__pycache__" rmdir /s /q "%DIST_DIR%\udl\__pycache__"
 copy /y requirements.txt "%DIST_DIR%\"         > nul
 xcopy /e /i /q /y templates "%DIST_DIR%\templates" > nul
 
