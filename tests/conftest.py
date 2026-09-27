@@ -18,7 +18,7 @@ def db_path(tmp_path):
 def app(db_path):
     from udl import create_app
     from udl.demo import seed_demo
-    application = create_app(db_path)
+    application = create_app(db_path, create_if_missing=True)
     seed_demo(db_path)
     add_demo_attempts(db_path)
     application.config['TESTING'] = True

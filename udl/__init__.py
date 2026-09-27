@@ -3,7 +3,7 @@ import os
 import sqlite3
 from pathlib import Path
 
-from flask import Flask, render_template
+from flask import Flask, abort, redirect, render_template, request
 
 from . import db
 from .location import unsafe_location_reason
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DB_PATH = ROOT / 'udl_marks_db.sqlite'
 
 
-def create_app(db_path=None):
+def create_app(db_path=None, create_if_missing=False):
     app = Flask(__name__, template_folder=str(ROOT / 'templates'))
     path = str(db_path or os.environ.get('UDL_DB_PATH') or DEFAULT_DB_PATH)
     app.config['DATABASE'] = path
@@ -29,15 +29,26 @@ def create_app(db_path=None):
     if problem:
         print('\n*** UDL Marks DB will not open this database ***\n' + problem + '\n')
         app.config['DB_STATE'], app.config['DB_PROBLEM'] = 'unsafe', problem
+    elif not os.path.exists(path) and not create_if_missing:
+        app.config['DB_STATE'] = 'missing'
     else:
         db.migrate(path)
         app.config['DB_STATE'] = 'ready'
 
     @app.before_request
     def gate_on_database_state():
-        if app.config['DB_STATE'] == 'unsafe':
+        state = app.config['DB_STATE']
+        if state == 'unsafe':
             return render_template('error.html', title='Database location is not safe',
                                    message=app.config['DB_PROBLEM']), 503
+        if state == 'missing':
+            if request.method == 'POST' and request.path == '/setup/create-database':
+                db.create_blank_database(path)
+                app.config['DB_STATE'] = 'ready'
+                return redirect('/')
+            return render_template('create_database.html', db_path=path), 503
+        if request.path == '/setup/create-database':
+            abort(404)
         return None
 
     @app.errorhandler(sqlite3.OperationalError)
