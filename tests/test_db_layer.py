@@ -75,6 +75,7 @@ def test_invalid_single_entry_shows_friendly_error(client):
     assert resp.status_code == 400
     text = resp.get_data(as_text=True)
     assert 'Marks not saved' in text
+    assert "the &#39;student_id&#39; field was missing" in text
     assert 'Traceback' not in text
 
 

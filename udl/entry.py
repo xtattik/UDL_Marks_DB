@@ -85,9 +85,11 @@ def marks_entry():
         except (KeyError, ValueError) as e:
             conn.rollback()
             conn.close()
+            problem = (f"the '{e.args[0]}' field was missing" if isinstance(e, KeyError)
+                       else f'a value was invalid ({e})')
             return render_template(
                 'error.html', title='Marks not saved',
-                message=f'Part of the form was missing or invalid ({e}). '
+                message=f'Nothing was saved because {problem}. '
                         'Go back, check the entry and try again.'), 400
         except Exception:
             conn.rollback()
