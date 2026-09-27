@@ -13,6 +13,7 @@ DEFAULT_DB_PATH = ROOT / 'udl_marks_db.sqlite'
 def create_app(db_path=None):
     app = Flask(__name__, template_folder=str(ROOT / 'templates'))
     app.config['DATABASE'] = str(db_path or os.environ.get('UDL_DB_PATH') or DEFAULT_DB_PATH)
+    app.config['DB_BUSY_TIMEOUT_MS'] = db.BUSY_TIMEOUT_MS
 
     db.init_db(app.config['DATABASE'])
 

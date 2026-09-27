@@ -4,15 +4,28 @@ import sqlite3
 from flask import current_app
 
 
-def connect(db_path):
-    conn = sqlite3.connect(db_path)
+BUSY_TIMEOUT_MS = 10_000  # how long a save waits for another teacher's save to finish
+
+
+def connect(db_path, busy_timeout_ms=None):
+    """Open the database with settings that are safe on a shared network drive.
+
+    - journal_mode=DELETE: the classic rollback journal. WAL mode is unsafe on network drives.
+    - isolation_level='IMMEDIATE': the write lock is taken at the first write in a request
+      and held only until commit, so saves are short and never interleave.
+    - busy timeout: a second writer waits rather than failing immediately.
+    """
+    timeout_ms = BUSY_TIMEOUT_MS if busy_timeout_ms is None else busy_timeout_ms
+    conn = sqlite3.connect(db_path, timeout=timeout_ms / 1000, isolation_level='IMMEDIATE')
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
+    conn.execute("PRAGMA journal_mode = DELETE")
+    conn.execute("PRAGMA synchronous = FULL")
     return conn
 
 
 def get_db_connection():
-    return connect(current_app.config['DATABASE'])
+    return connect(current_app.config['DATABASE'], current_app.config.get('DB_BUSY_TIMEOUT_MS'))
 
 
 def init_db(db_path):
