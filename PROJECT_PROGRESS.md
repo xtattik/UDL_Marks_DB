@@ -3,6 +3,21 @@ Project Progress — UDL_Marks_DB
 
 ---
 
+## Session: 2026-09-26/27 — Foundations (plan 1 of the multi-teacher work)
+
+- Removed the database and tool caches from git; Flask debug only via `run.bat`.
+- Design spec: `docs/superpowers/specs/2026-09-26-multi-teacher-foundations-design.md`; plan: `docs/superpowers/plans/2026-09-26-foundations-split-and-db-layer.md`.
+- `app.py` split into the `udl/` package (analytics / entry / admin blueprints) with no behaviour change, proven by page-snapshot tests (88 tests total: `python -m pytest`).
+- Class codes now show on Home, History and Analytics.
+- Network-drive-safe SQLite settings; friendly "not saved" page when the database is busy.
+- Versioned migrations (each runs once), a `live_attempts` view used by all reports,
+  refusal to run from OneDrive/SharePoint-WebDAV folders, and a confirmation before creating a missing database.
+- Demo data is no longer loaded automatically: `python -m udl.demo`.
+
+Next: a small plan for the year-group heatmap and bulk outcome import, then backups (daily 14 / monthly 12 / manual), logins and roles, and intentional editing.
+
+---
+
 ## Session: 2026-06-07
 
 ### What was built
