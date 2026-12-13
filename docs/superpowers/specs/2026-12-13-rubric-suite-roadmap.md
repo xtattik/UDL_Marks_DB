@@ -24,6 +24,7 @@ Nathan's principle: **collect data two levels below what you think you'll need.*
 ## Goals
 
 - One master copy of every rubric: the Senior Science Site `rubrics/` files. Website pages, PDFs, the suite and the standalone tools all follow from it.
+  - *2026-12-14:* the rubric tool moved to `Marking_Tools/Rubric_Generator`; each course's content folder (`Senior_Science_Site/rubrics`, `DIT_Rubrics`) is now the master for that course.
 - Results stored as **outcome → topic → Knowledge/Application**, so a summary can open up to show specific strengths and gaps.
 - A **summary page** per student (and class): one row per outcome, expandable to its topics, and further to Knowledge vs Application.
 - **New level language on screen:** Emerging, Developing, Competent, Proficient, Mastery, Extending. The 16-point scale stays underneath.
