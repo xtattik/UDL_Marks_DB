@@ -24,7 +24,7 @@ def test_fresh_database_gets_full_schema(tmp_path):
     assert migrate(path) == LATEST
     assert version(path) == LATEST
     assert q(path, "SELECT stage_name FROM stages ORDER BY stage_id") == \
-        [('Stage 3',), ('Stage 4',), ('Stage 5',)]
+        [('Stage 3',), ('Stage 4',), ('Stage 5',), ('Stage 6',)]
     assert 'class_code' in [r[1] for r in q(path, "PRAGMA table_info(classes)")]
 
 

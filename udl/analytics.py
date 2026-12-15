@@ -206,11 +206,14 @@ def student_progress(student_id):
                END AS class_name,
                o.outcome_code, o.outcome_name,
                CASE WHEN o.is_theoretical THEN 'Theoretical' ELSE 'Applied' END AS focus_type,
+               COALESCE(t.title, '') AS topic_title,
+               CASE ao.component WHEN 'knowledge' THEN 'Knowledge' WHEN 'application' THEN 'Application' ELSE '' END AS part,
                sd.score
         FROM scoring_detail sd
         JOIN attempt_outcomes ao ON sd.attempt_outcome_id = ao.attempt_outcome_id
         JOIN outcomes o          ON ao.outcome_id         = o.outcome_id
         JOIN live_attempts a          ON ao.attempt_id         = a.attempt_id
+        LEFT JOIN topics   t     ON ao.topic_id           = t.topic_id
         LEFT JOIN classes  cl    ON a.class_id            = cl.class_id
         LEFT JOIN subjects subj  ON cl.subject_id         = subj.subject_id
         WHERE a.student_id = ?{hist_extra}
@@ -421,11 +424,14 @@ def student_export(student_id):
                END AS class_name,
                o.outcome_code, o.outcome_name,
                CASE WHEN o.is_theoretical THEN 'Theoretical' ELSE 'Applied' END AS focus_type,
+               COALESCE(t.title, '') AS topic_title,
+               CASE ao.component WHEN 'knowledge' THEN 'Knowledge' WHEN 'application' THEN 'Application' ELSE '' END AS part,
                sd.score
         FROM scoring_detail sd
         JOIN attempt_outcomes ao ON sd.attempt_outcome_id = ao.attempt_outcome_id
         JOIN outcomes o          ON ao.outcome_id         = o.outcome_id
         JOIN live_attempts a          ON ao.attempt_id         = a.attempt_id
+        LEFT JOIN topics   t     ON ao.topic_id           = t.topic_id
         LEFT JOIN classes  cl    ON a.class_id            = cl.class_id
         LEFT JOIN subjects subj  ON cl.subject_id         = subj.subject_id
         WHERE a.student_id = ?{extra}
@@ -438,7 +444,7 @@ def student_export(student_id):
     writer = csv.writer(output)
     writer.writerow([
         'Date', 'Assessment Title', 'Subject', 'Class',
-        'Outcome Code', 'Outcome Description', 'Type',
+        'Outcome Code', 'Outcome Description', 'Type', 'Topic', 'Part',
         f'Score (/{MAX_SCORE})',
     ])
     for row in rows:
@@ -446,7 +452,7 @@ def student_export(student_id):
             row['attempt_date'], row['assessment_title'],
             row['subject_name'], row['class_name'],
             row['outcome_code'], row['outcome_name'],
-            row['focus_type'], row['score'],
+            row['focus_type'], row['topic_title'], row['part'], row['score'],
         ])
 
     name_slug = f"{student['last_name']}_{student['first_name']}"

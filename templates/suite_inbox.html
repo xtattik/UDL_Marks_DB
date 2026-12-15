@@ -1,0 +1,51 @@
+{% extends 'suite_layout.html' %}{% set active = 'import' %}
+{% block title %}Import from the Rubric Tool Suite{% endblock %}
+{% block content %}
+<div class="page-header"><a href="{{ url_for('entry.import_marks') }}" class="back-link">&larr; Import</a><h2>Import marks from the Rubric Tool Suite</h2></div>
+{% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+{% for p in problems or [] %}<div class="alert alert-error">{{ p }}</div>{% endfor %}
+
+{% if stage == 'upload' %}
+<div class="card">
+  <p>Choose the marks files teachers exported with <strong>Export marks for the database</strong> (from the marks inbox folder). You can choose many at once. Nothing is saved until you have checked the preview and pressed Confirm.</p>
+  <ul class="problems hint">
+    <li>Marks already in the database are skipped, so importing a file twice is safe.</li>
+    <li>If a teacher marked more or changed marks and exported again, the newer marks replace the older ones (the preview shows which).</li>
+    <li>A student whose name does not match their student number is not imported.</li>
+  </ul>
+  <form method="post" enctype="multipart/form-data">
+    <div class="btn-row"><input type="file" name="files" accept=".csv" multiple required><button class="btn" type="submit">Preview</button></div>
+  </form>
+</div>
+{% else %}
+<div class="card">
+  {% if stage == 'done' %}<div class="alert alert-ok">Saved: {{ counts.new }} new and {{ counts.changed }} updated. {{ counts.same }} already in the database were skipped{% if counts.error %}; {{ counts.error }} with problems were not imported{% endif %}.</div>
+  {% else %}
+  <p><span class="chip chip-new">{{ counts.new }} new</span><span class="chip chip-changed">{{ counts.changed }} changed</span>
+     <span class="chip chip-same">{{ counts.same }} already imported</span><span class="chip chip-error">{{ counts.error }} with problems</span></p>
+  {% endif %}
+  <table><thead><tr><th>Student</th><th>Assessment</th><th>Class</th><th>Criteria</th><th>What happens</th></tr></thead><tbody>
+  {% for i in items %}<tr>
+    <td>{{ i.db_name or i.csv_name }}<div class="hint">{{ i.student_id }}</div></td>
+    <td>{{ i.title }}<div class="hint">{{ i.date }}</div></td>
+    <td>{{ i.class_label }}</td>
+    <td>{{ i.marks|length }}</td>
+    <td><span class="status status-{{ i.status }}">{{ {'new': 'Add', 'changed': 'Replace older marks', 'same': 'Skip: already imported', 'error': 'Not imported'}[i.status] }}</span>
+      {% if i.problems or i.warnings %}<ul class="problems">{% for p in i.problems %}<li>{{ p }}</li>{% endfor %}{% for w in i.warnings %}<li class="hint">{{ w }}</li>{% endfor %}</ul>{% endif %}</td>
+  </tr>{% endfor %}
+  </tbody></table>
+  {% if stage == 'preview' %}
+  <form method="post">
+    <input type="hidden" name="payload" value="{{ payload }}">
+    <input type="hidden" name="confirm" value="yes">
+    <div class="btn-row">
+      {% if counts.new or counts.changed %}<button class="btn" type="submit">Confirm: save {{ counts.new + counts.changed }} student{{ '' if counts.new + counts.changed == 1 else 's' }}</button>{% else %}<span class="hint">Nothing new to save.</span>{% endif %}
+      <a class="btn btn-secondary" href="{{ url_for('suite.marks_inbox') }}">Cancel</a>
+    </div>
+  </form>
+  {% else %}
+  <div class="btn-row"><a class="btn btn-secondary" href="{{ url_for('suite.marks_inbox') }}">Import more</a></div>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

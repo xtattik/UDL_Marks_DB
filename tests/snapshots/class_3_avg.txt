@@ -196,12 +196,12 @@
 
             <div class="legend">
                 <span>Avg / 16</span>
-                <div class="legend-item"><div class="swatch sw-beyond"></div> 16 Beyond Stage</div>
-                <div class="legend-item"><div class="swatch sw-well-above"></div> 13–15 Well Above</div>
-                <div class="legend-item"><div class="swatch sw-above"></div> 10–12 Above Standard</div>
-                <div class="legend-item"><div class="swatch sw-standard"></div> 7–9 At Standard</div>
-                <div class="legend-item"><div class="swatch sw-working"></div> 4–6 Working Towards</div>
-                <div class="legend-item"><div class="swatch sw-limited"></div> 1–3 Limited</div>
+                <div class="legend-item"><div class="swatch sw-beyond"></div> 16 Extending</div>
+                <div class="legend-item"><div class="swatch sw-well-above"></div> 13–15 Mastery</div>
+                <div class="legend-item"><div class="swatch sw-above"></div> 10–12 Proficient</div>
+                <div class="legend-item"><div class="swatch sw-standard"></div> 7–9 Competent</div>
+                <div class="legend-item"><div class="swatch sw-working"></div> 4–6 Developing</div>
+                <div class="legend-item"><div class="swatch sw-limited"></div> 1–3 Emerging</div>
                 <div class="legend-item"><div class="swatch sw-none"></div> No data</div>
                 <div class="view-toggle">
                     <a href="/analytics/class/3?view=peak"

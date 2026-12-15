@@ -176,7 +176,7 @@ STATUS 200
                     <td>
                         <span class="status-error">Error</span>
                     </td>
-                    <td style="color:#888;">Year group &#34;Year 12&#34; not recognised — check stage configuration</td>
+                    <td style="color:#888;">Year group &#34;Year 13&#34; not recognised — check stage configuration</td>
                 </tr>
                 
                 <tr>

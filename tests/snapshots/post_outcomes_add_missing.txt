@@ -133,6 +133,8 @@ STATUS 200
                             
                             <option value="3" >Stage 5</option>
                             
+                            <option value="4" >Stage 6</option>
+                            
                         </select>
                         <button type="submit" class="btn-filter">Filter</button>
                         
@@ -188,6 +190,8 @@ STATUS 200
                                             
                                             <option value="3" >Stage 5</option>
                                             
+                                            <option value="4" >Stage 6</option>
+                                            
                                         </select>
                                         <button type="submit" class="btn-save">Save</button>
                                     </form>
@@ -223,6 +227,8 @@ STATUS 200
                                             <option value="2" selected>Stage 4</option>
                                             
                                             <option value="3" >Stage 5</option>
+                                            
+                                            <option value="4" >Stage 6</option>
                                             
                                         </select>
                                         <button type="submit" class="btn-save">Save</button>
@@ -260,6 +266,8 @@ STATUS 200
                                             
                                             <option value="3" >Stage 5</option>
                                             
+                                            <option value="4" >Stage 6</option>
+                                            
                                         </select>
                                         <button type="submit" class="btn-save">Save</button>
                                     </form>
@@ -295,6 +303,8 @@ STATUS 200
                                             <option value="2" selected>Stage 4</option>
                                             
                                             <option value="3" >Stage 5</option>
+                                            
+                                            <option value="4" >Stage 6</option>
                                             
                                         </select>
                                         <button type="submit" class="btn-save">Save</button>
@@ -332,6 +342,8 @@ STATUS 200
                                             
                                             <option value="3" >Stage 5</option>
                                             
+                                            <option value="4" >Stage 6</option>
+                                            
                                         </select>
                                         <button type="submit" class="btn-save">Save</button>
                                     </form>
@@ -367,6 +379,8 @@ STATUS 200
                                             <option value="2" selected>Stage 4</option>
                                             
                                             <option value="3" >Stage 5</option>
+                                            
+                                            <option value="4" >Stage 6</option>
                                             
                                         </select>
                                         <button type="submit" class="btn-save">Save</button>
@@ -404,6 +418,8 @@ STATUS 200
                                             
                                             <option value="3" selected>Stage 5</option>
                                             
+                                            <option value="4" >Stage 6</option>
+                                            
                                         </select>
                                         <button type="submit" class="btn-save">Save</button>
                                     </form>
@@ -439,6 +455,8 @@ STATUS 200
                                             <option value="2" >Stage 4</option>
                                             
                                             <option value="3" selected>Stage 5</option>
+                                            
+                                            <option value="4" >Stage 6</option>
                                             
                                         </select>
                                         <button type="submit" class="btn-save">Save</button>
@@ -476,6 +494,8 @@ STATUS 200
                                             
                                             <option value="3" selected>Stage 5</option>
                                             
+                                            <option value="4" >Stage 6</option>
+                                            
                                         </select>
                                         <button type="submit" class="btn-save">Save</button>
                                     </form>
@@ -511,6 +531,8 @@ STATUS 200
                                             <option value="2" >Stage 4</option>
                                             
                                             <option value="3" selected>Stage 5</option>
+                                            
+                                            <option value="4" >Stage 6</option>
                                             
                                         </select>
                                         <button type="submit" class="btn-save">Save</button>
@@ -548,6 +570,8 @@ STATUS 200
                                             
                                             <option value="3" selected>Stage 5</option>
                                             
+                                            <option value="4" >Stage 6</option>
+                                            
                                         </select>
                                         <button type="submit" class="btn-save">Save</button>
                                     </form>
@@ -583,6 +607,8 @@ STATUS 200
                                             <option value="2" >Stage 4</option>
                                             
                                             <option value="3" selected>Stage 5</option>
+                                            
+                                            <option value="4" >Stage 6</option>
                                             
                                         </select>
                                         <button type="submit" class="btn-save">Save</button>
@@ -643,6 +669,8 @@ STATUS 200
                             <option value="2">Stage 4</option>
                             
                             <option value="3">Stage 5</option>
+                            
+                            <option value="4">Stage 6</option>
                             
                         </select>
                     </div>

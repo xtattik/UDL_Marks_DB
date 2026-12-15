@@ -1,0 +1,28 @@
+{% extends 'suite_layout.html' %}{% set active = 'settings' %}
+{% block title %}Rubric sets{% endblock %}
+{% block content %}
+<div class="page-header"><a href="{{ url_for('admin.settings') }}" class="back-link">&larr; Settings</a><h2>Rubric sets</h2></div>
+{% if report %}
+  {% if report.added %}<div class="alert alert-ok">Added: {{ report.added|join(', ') }}</div>{% endif %}
+  {% if report.updated %}<div class="alert alert-ok">Updated to the newest version: {{ report.updated|join(', ') }}</div>{% endif %}
+  {% if report.unchanged %}<div class="alert alert-info">Already up to date: {{ report.unchanged|join(', ') }}</div>{% endif %}
+  {% for p in report.problems %}<div class="alert alert-error">{{ p }}</div>{% endfor %}
+  {% if not (report.added or report.updated or report.unchanged or report.problems) %}<div class="alert alert-error">No rubric files were found. Choose the .json files (or the zip) from the shared rubrics folder.</div>{% endif %}
+{% endif %}
+<div class="card">
+  <h3>Update rubrics</h3>
+  <p>Choose the rubric files from the shared rubrics folder (select them all), or the zip SharePoint downloads. Outcomes and topics are added or renamed to match; nothing already marked is removed. Teachers never need to add outcomes by hand.</p>
+  <form method="post" enctype="multipart/form-data">
+    <input type="file" name="files" accept=".json,.zip" multiple required>
+    <div class="btn-row"><button class="btn" type="submit">Update rubrics</button></div>
+  </form>
+</div>
+<div class="card">
+  <h3>Installed ({{ sets|length }})</h3>
+  {% if sets %}
+  <table><thead><tr><th>Rubric set</th><th>Topics</th><th>Version</th><th>Made</th><th>Installed</th></tr></thead><tbody>
+  {% for s in sets %}<tr><td>{{ s.name }}</td><td>{{ s.topic_count }}</td><td><code>{{ s.version }}</code></td><td>{{ s.generated or '' }}</td><td>{{ s.installed_at[:10] }}</td></tr>{% endfor %}
+  </tbody></table>
+  {% else %}<p class="hint">None yet.</p>{% endif %}
+</div>
+{% endblock %}

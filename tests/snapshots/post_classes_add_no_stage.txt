@@ -236,7 +236,7 @@ STATUS 200
             <div class="form-card">
                 <h3>Add New Class</h3>
                 
-                <div class="alert-error">No stage is configured for Year 12.</div>
+                <div class="alert-error">No stage is configured for Year 13.</div>
                 
                 <form method="POST" action="/settings/classes">
                     <input type="hidden" name="action" value="add">
@@ -259,6 +259,10 @@ STATUS 200
                             <option value="">— Select year —</option>
                             
                             <option value="Year 10">Year 10</option>
+                            
+                            <option value="Year 11">Year 11</option>
+                            
+                            <option value="Year 12">Year 12</option>
                             
                             <option value="Year 5">Year 5</option>
                             
