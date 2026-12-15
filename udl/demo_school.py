@@ -26,6 +26,7 @@ CLASSES = [  # subject, year, class code, rubric set, students
     ('Science', 7, '7.1', 'science-stage-4', 24),
     ('Science', 9, '9.2', 'science-stage-5', 22),
     ('Physics', 11, '11PHY', 'physics-year-11', 16),
+    ('Mathematics', 8, '8M1', 'mathematics-stage-4', 24),
 ]
 MARK_COLUMNS = ['assessment_id', 'assessment_title', 'assessment_date', 'subject', 'year_group', 'class_code',
                 'student_id', 'first_name', 'last_name', 'rubric_set', 'outcome_code', 'topic_key', 'topic_title',
