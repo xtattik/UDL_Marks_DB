@@ -408,6 +408,7 @@
                         <th>Class</th>
                         <th>Outcome Code</th>
                         <th>Outcome</th>
+                        <th>Topic</th>
                         <th class="num">Score</th>
                     </tr>
                 </thead>
@@ -419,6 +420,7 @@
                     <td class="meta-cell">{{ h.class_name or '—' }}</td>
                     <td class="code-cell">{{ h.outcome_code }}</td>
                     <td class="name-cell" style="max-width:280px;">{{ h.outcome_name }}</td>
+                    <td class="meta-cell">{% if h.topic_title %}{{ h.topic_title }}<br>{{ h.part }}{% else %}Whole outcome{% endif %}</td>
                     <td style="text-align:right;">
                         <span class="score-chip">{{ h.score }}<span style="color:#bbb;font-weight:400;font-size:11px;">/{{ max_score }}</span></span>
                     </td>

@@ -5,12 +5,12 @@ MAX_SCORE = 16
 DISCREPANCY_THRESHOLD = 3  # peak − avg gap that triggers a review flag
 
 BANDS = [
-    (16, 16, 'Beyond Stage',          'band-beyond'),
-    (13, 15, 'Well Above Standard',   'band-well-above'),
-    (10, 12, 'Above Standard',        'band-above'),
-    ( 7,  9, 'At Standard',           'band-standard'),
-    ( 4,  6, 'Working Towards',       'band-working'),
-    ( 1,  3, 'Limited',               'band-limited'),
+    (16, 16, 'Extending',             'band-beyond'),
+    (13, 15, 'Mastery',               'band-well-above'),
+    (10, 12, 'Proficient',            'band-above'),
+    ( 7,  9, 'Competent',             'band-standard'),
+    ( 4,  6, 'Developing',            'band-working'),
+    ( 1,  3, 'Emerging',              'band-limited'),
 ]
 
 

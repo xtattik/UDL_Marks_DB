@@ -1,11 +1,12 @@
 """UDL Marks DB application package."""
 import os
 import sqlite3
+from datetime import date
 from pathlib import Path
 
 from flask import Flask, abort, redirect, render_template, request
 
-from . import db
+from . import backup, db
 from .location import unsafe_location_reason
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,7 +22,9 @@ def create_app(db_path=None, create_if_missing=False):
     from .admin import bp as admin_bp
     from .analytics import bp as analytics_bp
     from .entry import bp as entry_bp
+    from .suite import bp as suite_bp
     app.register_blueprint(analytics_bp)
+    app.register_blueprint(suite_bp)
     app.register_blueprint(entry_bp)
     app.register_blueprint(admin_bp)
 
@@ -61,7 +64,19 @@ def create_app(db_path=None, create_if_missing=False):
             return render_template('create_database.html', db_path=path), 503
         if request.path == '/setup/create-database':
             abort(404)
+        _daily_backup()
         return None
+
+    def _daily_backup():
+        today = date.today()
+        if app.config.get('BACKED_UP_ON') == today:
+            return
+        try:
+            backup.scheduled(path, today)
+        except (OSError, sqlite3.Error) as err:  # never block marking because a backup failed
+            app.logger.error('Backup failed: %s', err)
+            print(f'\n*** UDL Marks DB could not make its daily backup: {err} ***\n')
+        app.config['BACKED_UP_ON'] = today
 
     @app.errorhandler(sqlite3.OperationalError)
     def database_unavailable(err):

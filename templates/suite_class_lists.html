@@ -1,0 +1,26 @@
+{% extends 'suite_layout.html' %}{% set active = 'settings' %}
+{% block title %}Class lists{% endblock %}
+{% block content %}
+<div class="page-header"><a href="{{ url_for('admin.settings') }}" class="back-link">&larr; Settings</a><h2>Class lists for the Rubric Tool Suite</h2></div>
+<div class="card">
+  <h3>Download class lists</h3>
+  <p>Teachers import these into the Rubric Tool Suite (Classes page), so every student is picked from a list and names and student numbers always match. Put them in the shared class lists folder.</p>
+  <form method="get" action="{{ url_for('suite.download_class_lists') }}">
+    {% if classes %}
+    <table><thead><tr><th></th><th>Class</th><th>Students</th></tr></thead><tbody>
+    {% for c in classes %}<tr><td><input type="checkbox" name="class_id" value="{{ c.class_id }}"></td><td>{{ c.class_name }}</td><td>{{ c.student_count }}</td></tr>{% endfor %}
+    </tbody></table>
+    <div class="btn-row"><button class="btn" type="submit">Download ticked classes</button><span class="hint">Tick none to download every class in one file.</span></div>
+    {% else %}<p class="hint">No classes yet. Import a class list below.</p>{% endif %}
+  </form>
+</div>
+<div class="card">
+  <h3>Import class lists</h3>
+  <p>Adds new students and enrols them in their classes, creating classes as needed. A student number already in the database must have the same name, or that row is not imported.</p>
+  <p>Columns (first row): {% for c in columns %}<code>{{ c }}</code>{% if not loop.last %}, {% endif %}{% endfor %}. <code>year_group</code> can be <code>9</code> or <code>Year 9</code>; <code>class_code</code> can be blank.</p>
+  <form method="post" action="{{ url_for('suite.import_class_lists') }}" enctype="multipart/form-data">
+    <input type="file" name="files" accept=".csv" multiple required>
+    <div class="btn-row"><button class="btn" type="submit">Import</button></div>
+  </form>
+</div>
+{% endblock %}

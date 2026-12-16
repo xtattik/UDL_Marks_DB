@@ -132,6 +132,7 @@
 
         
 
+        <div class="alert alert-info">Marks from the <strong>Rubric Tool Suite</strong>? Use <a href="/marks/inbox">Import from the Rubric Tool Suite</a>: it keeps topics, Knowledge/Application and comments, and skips marks already imported. This page is for files from the older Rubric Marking Tool.</div>
         <form method="POST" enctype="multipart/form-data" action="/marks/import">
             <div class="form-card">
                 <h3>&#128196; Assessment Details</h3>
@@ -153,6 +154,10 @@
                             <option value="">-- All Year Groups --</option>
                             
                             <option value="Year 10">Year 10</option>
+                            
+                            <option value="Year 11">Year 11</option>
+                            
+                            <option value="Year 12">Year 12</option>
                             
                             <option value="Year 5">Year 5</option>
                             

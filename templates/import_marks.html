@@ -157,6 +157,7 @@
         </div>
         {% endif %}
 
+        <div class="alert alert-info">Marks from the <strong>Rubric Tool Suite</strong>? Use <a href="{{ url_for('suite.marks_inbox') }}">Import from the Rubric Tool Suite</a>: it keeps topics, Knowledge/Application and comments, and skips marks already imported. This page is for files from the older Rubric Marking Tool.</div>
         <form method="POST" enctype="multipart/form-data" action="{{ url_for('entry.import_marks') }}">
             <div class="form-card">
                 <h3>&#128196; Assessment Details</h3>

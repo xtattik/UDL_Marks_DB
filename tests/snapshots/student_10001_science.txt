@@ -235,6 +235,8 @@
                 
                 <option value="Stage 5" >Stage 5</option>
                 
+                <option value="Stage 6" >Stage 6</option>
+                
             </select>
 
             
@@ -272,32 +274,32 @@
                     
                     <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#666;">
                         <span class="band-pill band-beyond" style="font-size:10px;padding:2px 7px;">16–16</span>
-                        Beyond Stage
+                        Extending
                     </span>
                     
                     <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#666;">
                         <span class="band-pill band-well-above" style="font-size:10px;padding:2px 7px;">13–15</span>
-                        Well Above Standard
+                        Mastery
                     </span>
                     
                     <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#666;">
                         <span class="band-pill band-above" style="font-size:10px;padding:2px 7px;">10–12</span>
-                        Above Standard
+                        Proficient
                     </span>
                     
                     <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#666;">
                         <span class="band-pill band-standard" style="font-size:10px;padding:2px 7px;">7–9</span>
-                        At Standard
+                        Competent
                     </span>
                     
                     <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#666;">
                         <span class="band-pill band-working" style="font-size:10px;padding:2px 7px;">4–6</span>
-                        Working Towards
+                        Developing
                     </span>
                     
                     <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#666;">
                         <span class="band-pill band-limited" style="font-size:10px;padding:2px 7px;">1–3</span>
-                        Limited
+                        Emerging
                     </span>
                     
                     <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#f59e0b;margin-left:auto;">
@@ -341,7 +343,7 @@
                         <td style="text-align:right;font-weight:700;color:#2c3e50;white-space:nowrap;">12<span style="color:#ccc;font-size:11px;">/16</span></td>
                         <td>
                             
-                            <span class="band-pill band-above">Above Standard</span>
+                            <span class="band-pill band-above">Proficient</span>
                             
                         </td>
                         <td style="text-align:center;width:32px;">
@@ -363,7 +365,7 @@
                         <td style="text-align:right;font-weight:700;color:#2c3e50;white-space:nowrap;">9<span style="color:#ccc;font-size:11px;">/16</span></td>
                         <td>
                             
-                            <span class="band-pill band-standard">At Standard</span>
+                            <span class="band-pill band-standard">Competent</span>
                             
                         </td>
                         <td style="text-align:center;width:32px;">
@@ -385,7 +387,7 @@
                         <td style="text-align:right;font-weight:700;color:#2c3e50;white-space:nowrap;">10<span style="color:#ccc;font-size:11px;">/16</span></td>
                         <td>
                             
-                            <span class="band-pill band-above">Above Standard</span>
+                            <span class="band-pill band-above">Proficient</span>
                             
                         </td>
                         <td style="text-align:center;width:32px;">
@@ -482,6 +484,7 @@
                         <th>Class</th>
                         <th>Outcome Code</th>
                         <th>Outcome</th>
+                        <th>Topic</th>
                         <th class="num">Score</th>
                     </tr>
                 </thead>
@@ -493,6 +496,7 @@
                     <td class="meta-cell">Science Year 7</td>
                     <td class="code-cell">SC4-WS-01</td>
                     <td class="name-cell" style="max-width:280px;">Observing — uses appropriate instruments and techniques to make and record observations</td>
+                    <td class="meta-cell">Whole outcome</td>
                     <td style="text-align:right;">
                         <span class="score-chip">12<span style="color:#bbb;font-weight:400;font-size:11px;">/16</span></span>
                     </td>
@@ -504,6 +508,7 @@
                     <td class="meta-cell">Science Year 7</td>
                     <td class="code-cell">SC4-WS-03</td>
                     <td class="name-cell" style="max-width:280px;">Planning — designs and conducts investigations to collect valid and reliable data</td>
+                    <td class="meta-cell">Whole outcome</td>
                     <td style="text-align:right;">
                         <span class="score-chip">10<span style="color:#bbb;font-weight:400;font-size:11px;">/16</span></span>
                     </td>
@@ -515,6 +520,7 @@
                     <td class="meta-cell">Science Year 7</td>
                     <td class="code-cell">SC4-WS-01</td>
                     <td class="name-cell" style="max-width:280px;">Observing — uses appropriate instruments and techniques to make and record observations</td>
+                    <td class="meta-cell">Whole outcome</td>
                     <td style="text-align:right;">
                         <span class="score-chip">7<span style="color:#bbb;font-weight:400;font-size:11px;">/16</span></span>
                     </td>
@@ -526,6 +532,7 @@
                     <td class="meta-cell">Science Year 7</td>
                     <td class="code-cell">SC4-WS-02</td>
                     <td class="name-cell" style="max-width:280px;">Predicting/Questioning — formulates questions or hypotheses based on observations</td>
+                    <td class="meta-cell">Whole outcome</td>
                     <td style="text-align:right;">
                         <span class="score-chip">9<span style="color:#bbb;font-weight:400;font-size:11px;">/16</span></span>
                     </td>

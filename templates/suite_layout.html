@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} — UDL Marks Database</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f0f2f5; color: #333; }
+        .navbar { background: linear-gradient(135deg, #2c3e50, #3498db); color: white; padding: 0 30px;
+            display: flex; align-items: center; justify-content: space-between; height: 60px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+        .navbar h1 { font-size: 20px; font-weight: 600; }
+        .navbar nav a { color: rgba(255,255,255,0.8); text-decoration: none; margin-left: 24px; font-size: 14px; font-weight: 500; }
+        .navbar nav a:hover, .navbar nav a.active { color: white; }
+        .main-content { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+        .page-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+        .page-header h2 { font-size: 22px; color: #2c3e50; }
+        .back-link { color: #3498db; text-decoration: none; font-size: 14px; font-weight: 500; }
+        .card { background: white; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); padding: 24px; margin-bottom: 20px; }
+        .card h3 { font-size: 16px; color: #2c3e50; margin-bottom: 12px; }
+        .card p { font-size: 14px; line-height: 1.55; margin-bottom: 10px; }
+        .hint { color: #777; font-size: 13px; }
+        code { background: #eef3f8; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+        th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eee; vertical-align: top; }
+        th { font-size: 12px; color: #777; text-transform: uppercase; letter-spacing: 0.03em; }
+        .btn { display: inline-block; padding: 10px 22px; border: none; border-radius: 6px; font-size: 14px; font-weight: 600;
+            cursor: pointer; text-decoration: none; background: #3498db; color: white; }
+        .btn:hover { background: #2980b9; }
+        .btn-secondary { background: #ecf0f1; color: #2c3e50; }
+        .btn-secondary:hover { background: #dfe6e9; }
+        .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+        input[type="file"] { font-size: 14px; }
+        .alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; }
+        .alert-error { background: #fdecea; border: 1px solid #f5c6cb; color: #721c24; }
+        .alert-ok { background: #eafaf1; border: 1px solid #b7e4c7; color: #1e6b3a; }
+        .alert-info { background: #d1ecf1; border: 1px solid #bee5eb; color: #0c5460; }
+        .chip { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-right: 6px; }
+        .chip-new { background: #eafaf1; color: #1e6b3a; } .chip-changed { background: #fff4e5; color: #8a4b00; }
+        .chip-same { background: #f0f2f5; color: #555; } .chip-error { background: #fdecea; color: #a12622; }
+        .status { font-weight: 600; white-space: nowrap; }
+        .status-new { color: #1e6b3a; } .status-changed { color: #8a4b00; } .status-same { color: #888; } .status-error { color: #a12622; }
+        ul.problems { margin: 4px 0 0 18px; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <h1>UDL Marks Database</h1>
+        <nav>
+            <a href="{{ url_for('analytics.index') }}">Dashboard</a>
+            <a href="{{ url_for('entry.marks_entry') }}">New Entry</a>
+            <a href="{{ url_for('entry.bulk_entry') }}">Bulk Entry</a>
+            <a href="{{ url_for('entry.import_marks') }}" {% if active == 'import' %}class="active"{% endif %}>Import</a>
+            <a href="{{ url_for('analytics.recent_entries') }}">History</a>
+            <a href="{{ url_for('analytics.analytics') }}">Analytics</a>
+            <a href="{{ url_for('admin.settings') }}" {% if active == 'settings' %}class="active"{% endif %}>Settings</a>
+        </nav>
+    </header>
+    <div class="main-content">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

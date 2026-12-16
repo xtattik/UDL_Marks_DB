@@ -75,6 +75,21 @@
             <h2>Settings</h2>
         </div>
 
+        <div class="section-title">Rubric Tool Suite</div>
+        <div class="settings-grid" style="margin-bottom:28px">
+            <div class="settings-card" style="cursor:default">
+                <div class="card-icon">&#128203;</div>
+                <div class="card-title">Rubrics, class lists and backups</div>
+                <div class="card-desc">Update rubrics from the shared rubrics folder (outcomes and topics come from there), download class lists for teachers' Rubric Tool Suite, and manage backups.</div>
+                <div class="sub-links">
+                    <a href="/settings/rubrics" class="sub-link">Rubric Sets &rarr;</a>
+                    <a href="/settings/class-lists" class="sub-link">Class Lists &rarr;</a>
+                    <a href="/marks/inbox" class="sub-link">Import Marks from the Suite &rarr;</a>
+                    <a href="/settings/backups" class="sub-link">Backups &rarr;</a>
+                </div>
+            </div>
+        </div>
+
         <div class="section-title">Students</div>
         <div class="settings-grid">
             <div class="settings-card" style="cursor:default">

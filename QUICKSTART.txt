@@ -28,6 +28,37 @@ by accident, just double-click the .bat file again to restart.
 
 
 ================================================================================
+  USING IT WITH THE RUBRIC TOOL SUITE (the quickest way to set up)
+================================================================================
+
+Teachers make and mark assessments in the Rubric Tool Suite on their own
+computer; this database records the results. Three shared folders link them:
+Rubrics, Class lists and Marks inbox.
+
+1. Rubrics: Settings > Rubric Sets > Update rubrics. Choose every .json file
+   in the Rubrics folder (or its zip). Subjects, outcomes and topics are
+   created for you, so you can skip Steps 1 and 4 below.
+
+2. Students and classes: Settings > Class Lists > Import. One CSV with the
+   columns  student_id, first_name, last_name, year_group, subject, class_code
+   adds the students and their classes, so you can skip Steps 2 and 3 below.
+
+3. Class lists for teachers: Settings > Class Lists, tick the classes (or
+   none for all), Download, and put the file in the Class lists folder.
+
+4. Marks: Import > Import from the Rubric Tool Suite. Choose the files in the
+   Marks inbox, check the preview, then Confirm. Files already imported are
+   skipped, so you can import the whole inbox every time.
+
+5. Backups are made automatically in a "backups" folder next to the
+   database (daily and monthly). Settings > Backups > Back up now makes one
+   whenever you like.
+
+To try it without real students:
+   python -m udl.demo_school <Rubrics folder> <output folder>
+makes a made-up class list and marks-inbox files.
+
+================================================================================
   FIRST-TIME SETUP
 ================================================================================
 

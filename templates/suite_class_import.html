@@ -1,0 +1,12 @@
+{% extends 'suite_layout.html' %}{% set active = 'settings' %}
+{% block title %}Class lists imported{% endblock %}
+{% block content %}
+<div class="page-header"><a href="{{ url_for('suite.class_lists') }}" class="back-link">&larr; Class lists</a><h2>Class list import</h2></div>
+<div class="card">
+  <p><span class="chip chip-new">{{ counts.added or 0 }} new students</span><span class="chip chip-new">{{ counts.enrolled or 0 }} enrolments</span>
+     <span class="chip chip-same">{{ counts.already or 0 }} already enrolled</span><span class="chip chip-error">{{ counts.error or 0 }} not imported</span></p>
+  {% if results %}<table><thead><tr><th>Student</th><th>Result</th></tr></thead><tbody>
+  {% for r in results %}<tr><td>{{ r.label }}</td><td class="status-{{ 'error' if r.status == 'error' else 'new' }}">{{ r.detail }}</td></tr>{% endfor %}
+  </tbody></table>{% endif %}
+</div>
+{% endblock %}

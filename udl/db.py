@@ -223,7 +223,58 @@ def _m003_live_attempts_view(conn):
     conn.execute("CREATE VIEW IF NOT EXISTS live_attempts AS SELECT * FROM attempts")
 
 
-MIGRATIONS = [_m001_baseline, _m002_dedupe_classes, _m003_live_attempts_view]
+def _m004_rubric_suite(conn):
+    """Rubric Tool Suite support: Stage 6, rubric sets and their topics, and marks stored as
+    outcome -> topic -> Knowledge/Application with the level, evidence note and comment.
+    Existing marks keep topic and component empty, meaning "whole outcome, part not recorded"."""
+    conn.execute("INSERT OR IGNORE INTO stages (stage_name) VALUES ('Stage 6')")
+    stage6 = conn.execute("SELECT stage_id FROM stages WHERE stage_name = 'Stage 6'").fetchone()[0]
+    for year in ('Year 11', 'Year 12'):
+        conn.execute("INSERT OR IGNORE INTO stage_years (stage_id, year_group) VALUES (?, ?)", (stage6, year))
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS rubric_sets (
+            set_id       TEXT PRIMARY KEY,
+            name         TEXT NOT NULL,
+            subject_id   INTEGER REFERENCES subjects(subject_id),
+            stage_id     INTEGER REFERENCES stages(stage_id),
+            version      TEXT NOT NULL,
+            generated    TEXT,
+            library_json TEXT NOT NULL,
+            installed_at TEXT NOT NULL
+        )
+    """)
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS topics (
+            topic_id   INTEGER PRIMARY KEY AUTOINCREMENT,
+            outcome_id INTEGER NOT NULL REFERENCES outcomes(outcome_id),
+            topic_key  TEXT NOT NULL,
+            title      TEXT NOT NULL,
+            kind       TEXT,
+            set_id     TEXT REFERENCES rubric_sets(set_id),
+            UNIQUE (outcome_id, topic_key)
+        )
+    """)
+    for sql in (
+        "ALTER TABLE attempts ADD COLUMN assessment_uid TEXT",
+        "ALTER TABLE attempts ADD COLUMN comment TEXT",
+        "ALTER TABLE attempts ADD COLUMN source_file TEXT",
+        "ALTER TABLE attempts ADD COLUMN imported_at TEXT",
+        "ALTER TABLE attempt_outcomes ADD COLUMN topic_id INTEGER REFERENCES topics(topic_id)",
+        "ALTER TABLE attempt_outcomes ADD COLUMN component TEXT",
+        "ALTER TABLE attempt_outcomes ADD COLUMN level TEXT",
+        "ALTER TABLE attempt_outcomes ADD COLUMN evidence_note TEXT",
+    ):
+        try:
+            conn.execute(sql)
+        except sqlite3.OperationalError:
+            pass  # already there (a test or an earlier partial run added it)
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_attempts_assessment ON attempts (assessment_uid, student_id)")
+    # The view is a snapshot of the column list: rebuild it so reports can see the new columns.
+    conn.execute("DROP VIEW IF EXISTS live_attempts")
+    conn.execute("CREATE VIEW live_attempts AS SELECT * FROM attempts")
+
+
+MIGRATIONS = [_m001_baseline, _m002_dedupe_classes, _m003_live_attempts_view, _m004_rubric_suite]
 
 
 def schema_version(conn):

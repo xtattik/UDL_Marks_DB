@@ -1,5 +1,5 @@
-Date,Assessment Title,Subject,Class,Outcome Code,Outcome Description,Type,Score (/16)
-2026-03-02,Observation Prac,Science,Science Year 7,SC4-WS-01,Observing — uses appropriate instruments and techniques to make and record observations,Theoretical,7
-2026-03-02,Observation Prac,Science,Science Year 7,SC4-WS-02,Predicting/Questioning — formulates questions or hypotheses based on observations,Theoretical,9
-2026-05-11,Pendulum Investigation,Science,Science Year 7,SC4-WS-01,Observing — uses appropriate instruments and techniques to make and record observations,Theoretical,12
-2026-05-11,Pendulum Investigation,Science,Science Year 7,SC4-WS-03,Planning — designs and conducts investigations to collect valid and reliable data,Theoretical,10
+Date,Assessment Title,Subject,Class,Outcome Code,Outcome Description,Type,Topic,Part,Score (/16)
+2026-03-02,Observation Prac,Science,Science Year 7,SC4-WS-01,Observing — uses appropriate instruments and techniques to make and record observations,Theoretical,,,7
+2026-03-02,Observation Prac,Science,Science Year 7,SC4-WS-02,Predicting/Questioning — formulates questions or hypotheses based on observations,Theoretical,,,9
+2026-05-11,Pendulum Investigation,Science,Science Year 7,SC4-WS-01,Observing — uses appropriate instruments and techniques to make and record observations,Theoretical,,,12
+2026-05-11,Pendulum Investigation,Science,Science Year 7,SC4-WS-03,Planning — designs and conducts investigations to collect valid and reliable data,Theoretical,,,10

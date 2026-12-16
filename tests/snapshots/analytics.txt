@@ -131,14 +131,14 @@
                 <label for="f-stage">Stage</label>
                 <select id="f-stage">
                     <option value="">All Stages</option>
-                    <option value="Stage 3">Stage 3</option><option value="Stage 4">Stage 4</option><option value="Stage 5">Stage 5</option>
+                    <option value="Stage 3">Stage 3</option><option value="Stage 4">Stage 4</option><option value="Stage 5">Stage 5</option><option value="Stage 6">Stage 6</option>
                 </select>
             </div>
             <div class="filter-group">
                 <label for="f-year">Year Group</label>
                 <select id="f-year">
                     <option value="">All Years</option>
-                    <option value="Year 10">Year 10</option><option value="Year 5">Year 5</option><option value="Year 6">Year 6</option><option value="Year 7">Year 7</option><option value="Year 8">Year 8</option><option value="Year 9">Year 9</option>
+                    <option value="Year 10">Year 10</option><option value="Year 11">Year 11</option><option value="Year 12">Year 12</option><option value="Year 5">Year 5</option><option value="Year 6">Year 6</option><option value="Year 7">Year 7</option><option value="Year 8">Year 8</option><option value="Year 9">Year 9</option>
                 </select>
             </div>
             <div class="filter-group">
@@ -423,7 +423,7 @@
     const resetBtn      = document.getElementById('filterReset');
 
     // When stage changes, sync year filter options to only show years in that stage
-    const stageYearMap = {"Stage 3": ["Year 5", "Year 6"], "Stage 4": ["Year 7", "Year 8"], "Stage 5": ["Year 10", "Year 9"]};
+    const stageYearMap = {"Stage 3": ["Year 5", "Year 6"], "Stage 4": ["Year 7", "Year 8"], "Stage 5": ["Year 10", "Year 9"], "Stage 6": ["Year 11", "Year 12"]};
     const allYearOpts  = Array.from(yearFilter.options);
 
     stageFilter.addEventListener('change', function () {

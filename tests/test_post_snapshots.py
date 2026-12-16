@@ -30,7 +30,7 @@ ENROL_CSV = (
     ",Science,7,\n"
     "abc,Science,7,\n"
     "99999,Science,7,\n"
-    "10001,Science,12,\n"
+    "10001,Science,13,\n"
     "10006,PDHPE,8,8P\n"
     "10006,PDHPE,8,8P\n"
 )
@@ -57,7 +57,7 @@ POSTS = [
     ('post_students_import_results', '/settings/students/import', {}, STUDENTS_CSV),
     ('post_classes_add_missing', '/settings/classes', {'action': 'add', 'subject_id': '', 'year_group': ''}, None),
     ('post_classes_add_no_stage', '/settings/classes',
-     {'action': 'add', 'subject_id': '2', 'year_group': 'Year 12'}, None),
+     {'action': 'add', 'subject_id': '2', 'year_group': 'Year 13'}, None),
     ('post_subjects_missing_name', '/settings/subjects', {'subject_name': ''}, None),
     ('post_outcomes_add_missing', '/settings/outcomes',
      {'action': 'add', 'outcome_code': '', 'outcome_name': ''}, None),
